@@ -30,7 +30,7 @@ export const metadata: Metadata = {
   },
   icons: {
     icon: '/favicon.png',
-    apple: '/icon-192x192.png',
+    apple: '/icons/apple-touch-icon.png',
   },
   manifest: '/manifest.json',
 }
