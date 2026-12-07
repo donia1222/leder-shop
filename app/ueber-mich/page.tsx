@@ -235,7 +235,7 @@ export default function UeberMichPage() {
 
             <div className="space-y-4 text-[#555] dark:text-[#D4C0A0] text-base leading-relaxed max-w-xl">
               <p>
-                Seit 2015 fertige ich in meiner Werkstatt in Sevelen Taschen, Gürtel,
+                Seit 2015 fertige ich in meiner Werkstatt in Sax Taschen, Gürtel,
                 Portemonnaies und Accessoires aus echtem Leder – jedes Stück von Hand.
               </p>
               <p>

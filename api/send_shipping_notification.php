@@ -119,7 +119,7 @@ try {
 
             <div style='text-align:center;margin-top:24px;padding:16px;background-color:#ffffff;color:#555;font-size:13px;border-radius:6px;border-top:3px solid #2C5F2E;'>
                 <p style='margin:0;'><strong>US - Fishing &amp; Huntingshop</strong></p>
-                <p style='margin:4px 0 0;'>Bahnhofstrasse 2, 9475 Sevelen · info@lweb.ch · +41 78 606 61 05</p>
+                <p style='margin:4px 0 0;'>9468 Sax (SG) · info@lweb.ch · +41 78 606 61 05</p>
             </div>
 
         </div>

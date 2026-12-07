@@ -637,7 +637,7 @@ export function UserProfile({ onClose, onAccountDeleted }: UserProfileProps) {
     doc.setFontSize(8)
     doc.setTextColor(80, 80, 80)
     doc.text("LEDER · HANDWERK · QUALITÄT", margin, 41)
-    doc.text("Bahnhofstrasse 2, 9475 Sevelen", margin, 46)
+    doc.text("9468 Sax (SG), Schweiz", margin, 46)
     doc.text("Tel: 078 606 61 05", margin, 51)
     doc.text("info@leder-shop.ch", margin, 56)
 

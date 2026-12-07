@@ -1959,7 +1959,7 @@ export function CheckoutPage({ cart, onBackToStore, onClearCart, onAddToCart, on
                 <ul className="text-sm text-[#2C5F2E]/80 space-y-1">
                   {shippingInfo.zone && <li>• Zone: {shippingInfo.zone}{shippingInfo.range ? ` · ${shippingInfo.range}` : ""}</li>}
                   <li>• Lieferzeit: 2-3 Werktage</li>
-                  <li>• Versand aus 9745 Sevelen</li>
+                  <li>• Versand aus 9468 Sax (SG)</li>
                 </ul>
               </CardContent>
             </Card>

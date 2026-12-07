@@ -54,7 +54,7 @@ export function BlogBanner() {
               </h2>
 
               <p className="text-white/65 text-sm leading-relaxed max-w-lg">
-                Erfahre alles über Lederpflege, Materialien und handwerkliche Qualität — direkt aus unserer Werkstatt in Sevelen.
+                Erfahre alles über Lederpflege, Materialien und handwerkliche Qualität — direkt aus unserer Werkstatt in Sax.
               </p>
             </div>
 
