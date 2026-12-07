@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react"
 import { useRouter } from "next/navigation"
+import { MessageCircle } from "lucide-react"
 import { MarqueeBanner } from "./marquee-banner"
 
 const HERO_IMAGE_LIGHT = "/dia.png"
@@ -17,6 +18,15 @@ export function HeroSection() {
   const [categories, setCategories] = useState<Category[]>([])
   const [catImages, setCatImages] = useState<Record<string, string>>({})
   const [logoOpacity, setLogoOpacity] = useState(1)
+  const [bubbleVisible, setBubbleVisible] = useState(false)
+  const [messageTyped, setMessageTyped] = useState(false)
+
+  // Chat bubble: appear, show "typing…" dots, then reveal the message
+  useEffect(() => {
+    const t1 = setTimeout(() => setBubbleVisible(true), 600)
+    const t2 = setTimeout(() => setMessageTyped(true), 2200)
+    return () => { clearTimeout(t1); clearTimeout(t2) }
+  }, [])
 
   useEffect(() => {
     const handleScroll = () => {
@@ -109,6 +119,39 @@ export function HeroSection() {
                 aus echtem Leder — für jeden Anlass.
               </p>
 
+              {/* Contact invitation — animated chat bubble */}
+              <div className="flex items-end gap-3 mb-8 max-w-md min-h-[56px]">
+                {bubbleVisible && (
+                  <>
+                    <div className="relative flex-shrink-0 animate-in fade-in zoom-in-50 duration-500">
+                      <div className="w-9 h-9 rounded-full bg-[#2D1206] dark:bg-[#8B5E3C] flex items-center justify-center shadow-md">
+                        <MessageCircle className="w-4 h-4 text-white" />
+                      </div>
+                      <span className="absolute -bottom-0.5 -right-0.5 w-3 h-3 rounded-full bg-green-500 border-2 border-[#FAF7F4] dark:border-[#120804]" />
+                    </div>
+                    <div className="bg-white dark:bg-[#2D1206] border border-[#E8D9C8] dark:border-[#3a2010] rounded-2xl rounded-bl-sm px-4 py-3 shadow-md animate-in fade-in slide-in-from-bottom-3 duration-500">
+                      {messageTyped ? (
+                        <p className="text-[#5A3A22] dark:text-[#E8D9C8] text-sm leading-relaxed animate-in fade-in duration-500">
+                          Fragen oder ein besonderer Wunsch? Rufen Sie mich einfach an
+                          oder schreiben Sie mir — ich berate Sie gerne persönlich und
+                          mache Ihnen ein individuelles Angebot. 🙂
+                        </p>
+                      ) : (
+                        <div className="flex items-center gap-1 h-5 px-1" aria-label="schreibt…">
+                          {[0, 150, 300].map(d => (
+                            <span
+                              key={d}
+                              className="w-2 h-2 rounded-full bg-[#C49A6C] animate-bounce"
+                              style={{ animationDelay: `${d}ms` }}
+                            />
+                          ))}
+                        </div>
+                      )}
+                    </div>
+                  </>
+                )}
+              </div>
+
               {/* CTAs */}
               <div className="flex flex-wrap gap-3 mb-10">
                 <button
@@ -139,7 +182,6 @@ export function HeroSection() {
               {/* Stats */}
               <div className="flex items-center gap-8 pt-8 border-t border-[#E8D9C8] dark:border-[#3a2010]">
                 {[
-                  { val: "200+", label: "Artikel" },
                   { val: "1–3 Tage", label: "Lieferung" },
                   { val: "100%", label: "Echtes Leder" },
                 ].map(({ val, label }) => (
