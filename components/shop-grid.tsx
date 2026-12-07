@@ -5,8 +5,9 @@ import { useSearchParams, useRouter, usePathname } from "next/navigation"
 import {
   ShoppingCart, ChevronLeft, ChevronRight,
   Search, X, Check, LayoutGrid,
-  ArrowUp, ChevronDown, Heart, Menu, Newspaper, Download, Images, Sun, Moon
+  ArrowUp, ChevronDown, Heart, Menu, Newspaper, Download, Images, Sun, Moon, UserRound
 } from "lucide-react"
+import { SHOW_BLOG } from "@/lib/features"
 import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet"
 import { ShoppingCartComponent } from "./shopping-cart"
 import { CheckoutPage } from "@/components/checkout-page"
@@ -668,7 +669,8 @@ export default function ShopGrid() {
                       </div>
                     )
                   })}
-                  <div className="pt-2 mt-1 border-t border-[#EDE0D4] dark:border-[#3a2010] flex gap-1">
+                  <div className="pt-2 mt-1 border-t border-[#EDE0D4] dark:border-[#3a2010] flex flex-wrap gap-1">
+                    {SHOW_BLOG && (
                     <button
                       onClick={() => { router.push("/blog"); setNavMenuOpen(false) }}
                       className="flex-1 flex items-center justify-center gap-1.5 px-2 py-2.5 text-sm rounded-lg hover:bg-[#F5EDE0] dark:hover:bg-[#2D1206] text-[#8B5E3C] dark:text-[#C49A6C] font-semibold"
@@ -676,12 +678,20 @@ export default function ShopGrid() {
                       <Newspaper className="w-4 h-4" />
                       Blog
                     </button>
+                    )}
                     <button
                       onClick={() => { router.push("/galerie"); setNavMenuOpen(false) }}
                       className="flex-1 flex items-center justify-center gap-1.5 px-2 py-2.5 text-sm rounded-lg hover:bg-[#F5EDE0] dark:hover:bg-[#2D1206] text-[#8B5E3C] dark:text-[#C49A6C] font-semibold"
                     >
                       <Images className="w-4 h-4" />
                       Galerie
+                    </button>
+                    <button
+                      onClick={() => { router.push("/ueber-mich"); setNavMenuOpen(false) }}
+                      className="flex-1 flex items-center justify-center gap-1.5 px-2 py-2.5 text-sm rounded-lg hover:bg-[#F5EDE0] dark:hover:bg-[#2D1206] text-[#8B5E3C] dark:text-[#C49A6C] font-semibold whitespace-nowrap"
+                    >
+                      <UserRound className="w-4 h-4" />
+                      Über mich
                     </button>
                     <button
                       onClick={() => { handleDownloadVCard(); setNavMenuOpen(false) }}

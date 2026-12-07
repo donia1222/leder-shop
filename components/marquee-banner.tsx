@@ -3,7 +3,7 @@
 const items = [
   { text: "Handgefertigt in der Schweiz" },
   { text: "Vollnarbiges Echtleder" },
-  { text: "Seit 2018 · Sax, St. Gallen" },
+  { text: "Seit 2015 · Sax, St. Gallen" },
   { text: "Jedes Stück ein Unikat" },
   { text: "1–3 Tage Lieferung" },
   { text: "Leder · Handwerk · Qualität" },

@@ -45,7 +45,7 @@ export function HandwerkSection() {
         <div className="text-center mb-20">
           <div className="inline-flex items-center gap-2 mb-5">
             <div className="h-px w-12 bg-[#B8864E]" />
-            <span className="text-xs font-black uppercase tracking-[0.25em] text-[#B8864E]">Seit 2018 · Sax, Schweiz</span>
+            <span className="text-xs font-black uppercase tracking-[0.25em] text-[#B8864E]">Seit 2015 · Sax, Schweiz</span>
             <div className="h-px w-12 bg-[#B8864E]" />
           </div>
 

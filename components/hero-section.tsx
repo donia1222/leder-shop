@@ -171,7 +171,7 @@ export function HeroSection() {
 
               {/* Decorative tags */}
               <div className="flex flex-wrap gap-2 mb-8">
-                {["Handgemacht", "Echtes Leder", "Swiss Quality", "Seit 2018"].map(tag => (
+                {["Handgemacht", "Echtes Leder", "Swiss Quality", "Seit 2015"].map(tag => (
                   <span key={tag} className="inline-flex items-center gap-1.5 bg-[#F5EDE0] dark:bg-[#2D1206] text-[#8B5E3C] dark:text-[#C49A6C] text-xs font-semibold px-3 py-1.5 rounded-full border border-[#E8D9C8] dark:border-[#3a2010]">
                     <span className="w-1.5 h-1.5 rounded-full bg-[#8B5E3C] inline-block" />
                     {tag}

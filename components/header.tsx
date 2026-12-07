@@ -2,7 +2,8 @@
 
 import { useState, useEffect } from "react"
 import { useRouter } from "next/navigation"
-import { ShoppingCart, Menu, ArrowUp, Newspaper, Download, Images, Sun, Moon, MapPin, ChevronRight } from "lucide-react"
+import { ShoppingCart, Menu, ArrowUp, Newspaper, Download, Images, Sun, Moon, MapPin, ChevronRight, UserRound } from "lucide-react"
+import { SHOW_BLOG } from "@/lib/features"
 import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet"
 import { LoginAuth } from "./login-auth"
 import { useTheme } from "next-themes"
@@ -146,6 +147,7 @@ export function Header({ onCartOpen, cartCount = 0 }: HeaderProps) {
                     })}
                   </ul>
                   <div className="pt-2 mt-1 border-t border-[#EDE0D4] dark:border-[#3a2010] flex flex-wrap gap-1">
+                    {SHOW_BLOG && (
                     <button
                       onClick={() => { router.push("/blog"); setIsMenuOpen(false) }}
                       className="flex-1 flex items-center justify-center gap-1.5 px-2 py-2.5 text-sm rounded-lg hover:bg-[#F5EDE0] dark:hover:bg-[#2D1206] text-[#8B5E3C] dark:text-[#C49A6C] font-semibold"
@@ -153,12 +155,20 @@ export function Header({ onCartOpen, cartCount = 0 }: HeaderProps) {
                       <Newspaper className="w-4 h-4" />
                       Blog
                     </button>
+                    )}
                     <button
                       onClick={() => { router.push("/galerie"); setIsMenuOpen(false) }}
                       className="flex-1 flex items-center justify-center gap-1.5 px-2 py-2.5 text-sm rounded-lg hover:bg-[#F5EDE0] dark:hover:bg-[#2D1206] text-[#8B5E3C] dark:text-[#C49A6C] font-semibold"
                     >
                       <Images className="w-4 h-4" />
                       Galerie
+                    </button>
+                    <button
+                      onClick={() => { router.push("/ueber-mich"); setIsMenuOpen(false) }}
+                      className="flex-1 flex items-center justify-center gap-1.5 px-2 py-2.5 text-sm rounded-lg hover:bg-[#F5EDE0] dark:hover:bg-[#2D1206] text-[#8B5E3C] dark:text-[#C49A6C] font-semibold whitespace-nowrap"
+                    >
+                      <UserRound className="w-4 h-4" />
+                      Über mich
                     </button>
                     <button
                       onClick={() => { setIsMenuOpen(false); downloadVcard() }}
@@ -196,6 +206,7 @@ export function Header({ onCartOpen, cartCount = 0 }: HeaderProps) {
               Online-Shop
               <span className="absolute bottom-0 left-3.5 right-3.5 h-[2px] bg-[#8B5E3C] scale-x-0 group-hover:scale-x-100 transition-transform duration-200 origin-left rounded-full" />
             </button>
+            {SHOW_BLOG && (
             <button
               onClick={() => router.push("/blog")}
               className="relative px-5 py-2 text-[14px] font-semibold text-[#555] dark:text-[#C49A6C] hover:text-[#2D1206] dark:hover:text-[#FAF7F4] whitespace-nowrap group transition-colors duration-150 inline-flex items-center gap-1.5"
@@ -204,12 +215,21 @@ export function Header({ onCartOpen, cartCount = 0 }: HeaderProps) {
               Blog
               <span className="absolute bottom-0 left-3.5 right-3.5 h-[2px] bg-[#8B5E3C] scale-x-0 group-hover:scale-x-100 transition-transform duration-200 origin-left rounded-full" />
             </button>
+            )}
             <button
               onClick={() => router.push("/galerie")}
               className="relative px-5 py-2 text-[14px] font-semibold text-[#555] dark:text-[#C49A6C] hover:text-[#2D1206] dark:hover:text-[#FAF7F4] whitespace-nowrap group transition-colors duration-150 inline-flex items-center gap-1.5"
             >
               <Images className="w-4 h-4" />
               Galerie
+              <span className="absolute bottom-0 left-3.5 right-3.5 h-[2px] bg-[#8B5E3C] scale-x-0 group-hover:scale-x-100 transition-transform duration-200 origin-left rounded-full" />
+            </button>
+            <button
+              onClick={() => router.push("/ueber-mich")}
+              className="relative px-5 py-2 text-[14px] font-semibold text-[#555] dark:text-[#C49A6C] hover:text-[#2D1206] dark:hover:text-[#FAF7F4] whitespace-nowrap group transition-colors duration-150 inline-flex items-center gap-1.5"
+            >
+              <UserRound className="w-4 h-4" />
+              Über mich
               <span className="absolute bottom-0 left-3.5 right-3.5 h-[2px] bg-[#8B5E3C] scale-x-0 group-hover:scale-x-100 transition-transform duration-200 origin-left rounded-full" />
             </button>
             <button

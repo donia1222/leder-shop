@@ -196,7 +196,7 @@ export function SplashScreen() {
           >
             <div style={{ height: 1, width: 36, background: "#C49A6C", opacity: 0.5 }} />
             <span style={{ color: "#8B5E3C", fontSize: 11, fontWeight: 700, letterSpacing: "0.2em", textTransform: "uppercase" }}>
-              Seit 2018 · Sax, Schweiz
+              Seit 2015 · Sax, Schweiz
             </span>
             <div style={{ height: 1, width: 36, background: "#C49A6C", opacity: 0.5 }} />
           </div>
