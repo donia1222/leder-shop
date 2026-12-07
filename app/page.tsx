@@ -9,7 +9,7 @@ import { RecommendedProducts } from "@/components/recommended-products"
 import ProductsGridCombined from "@/components/products-grid"
 import { ReviewsSection } from "@/components/reviews-section"
 import { BlogBanner } from "@/components/blog-banner"
-import { SHOW_BLOG } from "@/lib/features"
+import { SHOW_BLOG, SHOW_GOOGLE_REVIEWS } from "@/lib/features"
 import { GalleryBanner } from "@/components/gallery-banner"
 import { ShoppingCartComponent } from "@/components/shopping-cart"
 import { CheckoutPage } from "@/components/checkout-page"
@@ -387,7 +387,7 @@ function PremiumHotSauceStoreInner() {
       {SHOW_BLOG && <BlogBanner />}
       <HandwerkSection />
       <CulinaryInspiration />
-      <ReviewsSection />
+      {SHOW_GOOGLE_REVIEWS && <ReviewsSection />}
 
       <ShoppingCartComponent
         isOpen={isCartOpen}
