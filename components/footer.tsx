@@ -81,10 +81,10 @@ Diese Allgemeinen Geschäftsbedingungen (AGB) gelten für alle Bestellungen, die
 Das Angebot in unserem Online-Shop stellt eine unverbindliche Einladung zur Bestellung dar. Durch das Absenden der Bestellung geben Sie ein verbindliches Angebot ab. Der Kaufvertrag kommt erst mit unserer schriftlichen Auftragsbestätigung per E-Mail zustande. Wir behalten uns das Recht vor, Bestellungen ohne Angabe von Gründen abzulehnen.
 
 3. SORTIMENT & PRODUKTE
-Unser Sortiment umfasst Artikel aus den Bereichen Jagd, Angeln und Outdoor, insbesondere: Messer, Armbrüste, Pfeilbogen, Beile, Sicherheitsprodukte, Lampen, Schleudern, Blasrohre sowie Grill- und Räucherzubehör. Alle Produkte werden in Übereinstimmung mit den geltenden Schweizer Gesetzen angeboten. Für bestimmte Artikel (z. B. Messer, Armbrüste) gelten gesetzliche Altersbeschränkungen. Mit der Bestellung bestätigen Sie, das gesetzlich vorgeschriebene Mindestalter erreicht zu haben.
+Unser Sortiment umfasst handgemachte Lederartikel aus unserer Werkstatt in Sax, insbesondere: Portemonnaies, Tabaktaschen, Schlüsselanhänger, Handytaschen, Holster und Lederschalen. Da jedes Stück von Hand aus Naturleder gefertigt wird, können Farbe, Maserung und Struktur leicht von den Produktbildern abweichen. Dies ist ein Merkmal echter Handarbeit und kein Mangel.
 
 4. PREISE UND ZAHLUNG
-Alle Preise verstehen sich in Schweizer Franken (CHF) inklusive der gesetzlichen Mehrwertsteuer (MwSt.). Versandkosten werden im Bestellprozess separat ausgewiesen. Wir akzeptieren folgende Zahlungsmittel: TWINT, PostFinance, VISA, Mastercard, American Express sowie PayPal. Der Kaufpreis ist mit Abschluss der Bestellung fällig.
+Alle Preise verstehen sich in Schweizer Franken (CHF) inklusive der gesetzlichen Mehrwertsteuer (MwSt.). Versandkosten werden im Bestellprozess separat ausgewiesen. Die verfügbaren Zahlungsarten (z. B. TWINT, Kreditkarte oder Vorkasse) werden im Checkout angezeigt. Der Kaufpreis ist mit Abschluss der Bestellung fällig.
 
 5. LIEFERUNG
 Wir liefern ausschliesslich innerhalb der Schweiz. Die Lieferzeit beträgt in der Regel 1–3 Werktage nach Zahlungseingang. Bei Lieferverzögerungen informieren wir Sie unverzüglich. Das Versandrisiko geht mit Übergabe an den Paketdienstleister auf den Käufer über.
@@ -120,13 +120,13 @@ E-Mail: info@leder-shop.ch
 Im Rahmen der Bestellabwicklung erheben wir folgende Daten: Vor- und Nachname, Lieferadresse, E-Mail-Adresse, Telefonnummer sowie Zahlungsinformationen. Beim Besuch unserer Website werden technische Daten wie IP-Adresse, Browsertyp, Besuchsdauer und aufgerufene Seiten automatisch erfasst.
 
 3. ZWECK DER DATENVERARBEITUNG
-Wir verwenden Ihre Daten ausschliesslich für folgende Zwecke: Abwicklung und Bestätigung Ihrer Bestellungen, Versand und Lieferung der gekauften Produkte (Messer, Outdoor- und Jagdausrüstung, Angelzubehör etc.), Kundenkommunikation und Support, Erfüllung gesetzlicher Pflichten sowie zur Verbesserung unseres Angebots.
+Wir verwenden Ihre Daten ausschliesslich für folgende Zwecke: Abwicklung und Bestätigung Ihrer Bestellungen, Versand und Lieferung der gekauften Produkte, Kundenkommunikation und Support, Erfüllung gesetzlicher Pflichten sowie zur Verbesserung unseres Angebots.
 
 4. RECHTSGRUNDLAGE
 Die Verarbeitung Ihrer Daten erfolgt zur Vertragserfüllung (Art. 6 Abs. 1 lit. b DSGVO), zur Erfüllung rechtlicher Verpflichtungen (Art. 6 Abs. 1 lit. c DSGVO) sowie auf Basis unseres berechtigten Interesses an einem sicheren und effizienten Shopbetrieb (Art. 6 Abs. 1 lit. f DSGVO).
 
 5. WEITERGABE VON DATEN
-Ihre Daten werden nur an Dritte weitergegeben, soweit dies für die Vertragsabwicklung notwendig ist (z. B. Paketdienstleister für die Lieferung, Zahlungsanbieter wie PayPal, TWINT oder PostFinance). Eine Weitergabe zu Werbezwecken an Dritte findet nicht statt.
+Ihre Daten werden nur an Dritte weitergegeben, soweit dies für die Vertragsabwicklung notwendig ist (z. B. Paketdienstleister für die Lieferung, Zahlungsanbieter wie Stripe, PayPal oder TWINT). Eine Weitergabe zu Werbezwecken an Dritte findet nicht statt.
 
 6. DATENSICHERHEIT
 Wir setzen technische und organisatorische Sicherheitsmassnahmen ein, um Ihre Daten vor Verlust, Manipulation und unberechtigtem Zugriff zu schützen. Unser Online-Shop ist durch SSL/TLS-Verschlüsselung gesichert.
@@ -148,20 +148,20 @@ Wir behalten uns vor, diese Datenschutzerklärung bei Bedarf anzupassen. Stand: 
       content: `Leder-Shop akzeptiert folgende Zahlungsmittel:
 
 TWINT
-Bezahlen Sie schnell und sicher direkt per Smartphone-App. TWINT ist die meistgenutzte Schweizer Bezahl-App und funktioniert ohne Kreditkarte. Der Betrag wird sofort von Ihrem Konto abgebucht.
+Bezahlen Sie bequem mit der TWINT-App auf Ihrem Smartphone. Im Checkout sehen Sie den Betrag und unsere TWINT-Nummer. Bitte geben Sie Ihre Bestellnummer als Referenz an, damit wir Ihre Zahlung zuordnen können.
 
-PostFinance
-Bezahlen Sie bequem über Ihr PostFinance-Konto (E-Finance oder PostFinance Card). Ideal für alle PostFinance-Kunden in der Schweiz.
-
-VISA / Mastercard / American Express
-Wir akzeptieren alle gängigen Kredit- und Debitkarten. Die Zahlung erfolgt verschlüsselt über eine sichere SSL-Verbindung. Ihr Kartendaten werden nicht gespeichert.
+Kreditkarte (VISA / Mastercard / American Express)
+Bezahlen Sie direkt im Checkout mit Ihrer Kredit- oder Debitkarte. Die Zahlung wird über unseren Zahlungsanbieter Stripe verschlüsselt (SSL) abgewickelt. Ihre Kartendaten werden nicht bei uns gespeichert.
 
 PayPal
-Bezahlen Sie über Ihr bestehendes PayPal-Konto. PayPal bietet einen integrierten Käuferschutz und ist weltweit verbreitet.
+Nach der Bestellung werden Sie zu PayPal weitergeleitet und bezahlen über Ihr PayPal-Konto. PayPal bietet einen integrierten Käuferschutz.
+
+Kauf auf Rechnung & Vorkasse
+Überweisen Sie den Betrag auf unser Bankkonto. Die Kontodaten sehen Sie im Checkout. Bitte geben Sie Ihre Bestellnummer als Verwendungszweck an. Auf Wunsch melden wir uns nach Ihrer Bestellung per E-Mail oder Telefon, um die Zahlung abzustimmen.
 
 Allgemeine Hinweise
 — Alle Preise verstehen sich in Schweizer Franken (CHF) inkl. MwSt.
-— Der Kaufbetrag wird erst nach Versandbestätigung belastet.
+— Verfügbar sind jeweils die Zahlungsarten, die im Checkout angezeigt werden.
 — Bei Fragen zur Zahlung erreichen Sie uns unter info@leder-shop.ch oder 077 416 73 75.`,
     },
     cookies: {
@@ -268,10 +268,10 @@ Wir liefern ausschliesslich innerhalb der Schweiz. Bestellungen werden in der Re
 Sie können bestellte Artikel innerhalb von 14 Tagen ab Erhalt ohne Angabe von Gründen zurückgeben. Bitte kontaktieren Sie uns vor der Rücksendung per E-Mail an info@leder-shop.ch oder telefonisch unter 077 416 73 75.
 
 3. ZUSTAND DER WARE
-Die Ware muss sich in originalem, unbenutztem Zustand befinden und in der Originalverpackung zurückgesendet werden. Bei Produkten wie Messern, Armbrüsten oder Outdoor-Ausrüstung dürfen keine Gebrauchsspuren vorhanden sein.
+Die Ware muss sich in originalem, unbenutztem Zustand befinden und in der Originalverpackung zurückgesendet werden. Lederartikel dürfen keine Gebrauchsspuren aufweisen.
 
 4. AUSNAHMEN VOM RÜCKGABERECHT
-Vom Rückgaberecht ausgenommen sind: auf Kundenwunsch angefertigte oder gravierte Artikel, entsiegelte Hygieneartikel sowie Munition und gesetzlich regulierte Waren, sofern das Siegel gebrochen wurde.
+Vom Rückgaberecht ausgenommen sind: auf Kundenwunsch angefertigte, personalisierte oder gravierte Artikel.
 
 5. RÜCKSENDEPROZESS
 Bitte senden Sie die Ware gut verpackt an folgende Adresse zurück:
@@ -281,7 +281,7 @@ Leder-Shop
 Die Rücksendekosten trägt der Käufer. Wir empfehlen, die Sendung versichert zu verschicken.
 
 6. ERSTATTUNG
-Nach Erhalt und Prüfung der zurückgesandten Ware erstatten wir den Kaufpreis innerhalb von 14 Tagen auf dem ursprünglichen Zahlungsweg. Bei TWINT, PayPal, PostFinance sowie Kredit- und Debitkarten erfolgt die Gutschrift direkt auf das verwendete Konto.
+Nach Erhalt und Prüfung der zurückgesandten Ware erstatten wir den Kaufpreis innerhalb von 14 Tagen auf dem ursprünglichen Zahlungsweg. Bei TWINT, PayPal sowie Kredit- und Debitkarten erfolgt die Gutschrift direkt auf das verwendete Konto.
 
 7. BESCHÄDIGTE ODER FALSCHE LIEFERUNG
 Falls Sie eine beschädigte oder falsche Ware erhalten haben, wenden Sie sich bitte umgehend an uns. Wir übernehmen in diesem Fall die Rücksendekosten und liefern Ihnen die korrekte Ware auf dem schnellsten Weg zu.`,

@@ -326,14 +326,14 @@ export function AdminAuth({ isLightSection = false }: AdminAuthProps) {
             </Button>
           </DropdownMenuTrigger>
           <DropdownMenuContent
-            className="w-72 bg-[#F7F7F5] border-0 shadow-2xl rounded-2xl overflow-hidden p-0"
+            className="w-72 bg-[#FAF7F4] border-0 shadow-2xl rounded-2xl overflow-hidden p-0"
             align="end"
             sideOffset={8}
           >
             {/* Header */}
             <div className="flex flex-col items-center pt-5 pb-4 bg-white border-b border-gray-100">
-              <div className="w-11 h-11 rounded-full bg-[#2C5F2E]/10 flex items-center justify-center mb-2">
-                <Shield className="w-5 h-5 text-[#2C5F2E]" />
+              <div className="w-11 h-11 rounded-full bg-[#8B5E3C]/10 flex items-center justify-center mb-2">
+                <Shield className="w-5 h-5 text-[#8B5E3C]" />
               </div>
               <p className="font-bold text-[#1A1A1A] text-sm">Administrator</p>
               <p className="text-xs text-gray-500 truncate max-w-48">{adminProfile.email}</p>
@@ -345,7 +345,7 @@ export function AdminAuth({ isLightSection = false }: AdminAuthProps) {
                 onClick={handleViewProfile}
                 className="rounded-xl px-3 py-2.5 cursor-pointer hover:bg-white focus:bg-white transition-colors"
               >
-                <User className="w-4 h-4 mr-3 text-[#2C5F2E] shrink-0" />
+                <User className="w-4 h-4 mr-3 text-[#8B5E3C] shrink-0" />
                 <div>
                   <p className="font-medium text-[#1A1A1A] text-sm">Profil anzeigen</p>
                   <p className="text-xs text-gray-400">Sitzungsinformationen</p>
@@ -356,7 +356,7 @@ export function AdminAuth({ isLightSection = false }: AdminAuthProps) {
                 onClick={() => router.push("/adminsax")}
                 className="rounded-xl px-3 py-2.5 cursor-pointer hover:bg-white focus:bg-white transition-colors"
               >
-                <Settings className="w-4 h-4 mr-3 text-[#2C5F2E] shrink-0" />
+                <Settings className="w-4 h-4 mr-3 text-[#8B5E3C] shrink-0" />
                 <div>
                   <p className="font-medium text-[#1A1A1A] text-sm">Admin-Panel</p>
                   <p className="text-xs text-gray-400">Websiteverwaltung</p>
@@ -387,29 +387,38 @@ export function AdminAuth({ isLightSection = false }: AdminAuthProps) {
               size="icon"
               className={`relative p-2.5 rounded-xl border transition-all duration-300 backdrop-blur-sm ${
                 isLightSection
-                  ? "bg-white/10 hover:bg-white/20 text-white border-white/20 hover:border-[#2C5F2E]/50"
-                  : "bg-white/5 hover:bg-white/10 text-white border-white/10 hover:border-[#2C5F2E]/30"
+                  ? "bg-white/10 hover:bg-white/20 text-white border-white/20 hover:border-[#8B5E3C]/50"
+                  : "bg-white/5 hover:bg-white/10 text-white border-white/10 hover:border-[#8B5E3C]/30"
               }`}
               title="Iniciar Sesión Admin"
             >
               <Shield className="w-4 h-4" />
             </Button>
           </DialogTrigger>
-          <DialogContent className="p-0 gap-0 sm:max-w-sm bg-[#F7F7F5] border-0 overflow-hidden rounded-2xl">
+          <DialogContent className="p-0 gap-0 sm:max-w-sm bg-[#FAF7F4] border-0 overflow-hidden rounded-2xl">
             <DialogTitle className="sr-only">Admin-Anmeldung</DialogTitle>
 
             {/* Logo area */}
-            <div className="flex flex-col items-center pt-8 pb-6 bg-white border-b border-gray-100">
-              <img src="/Security_n.png" alt="US - Fishing & Huntingshop" className="h-14 w-auto object-contain mb-2" />
-              <span className="font-black text-[#1A1A1A] text-base tracking-tight">US - Fishing &amp; Huntingshop</span>
-              <span className="text-xs text-[#888] tracking-widest uppercase mt-0.5">Admin-Bereich</span>
+            <div className="bg-[#2D1206] flex flex-col items-center pt-7 pb-6 relative overflow-hidden">
+              <div className="absolute inset-0 opacity-15"
+                style={{ backgroundImage: "radial-gradient(ellipse at 20% 60%, #C49A6C 0%, transparent 55%), radial-gradient(ellipse at 80% 40%, #8B5E3C 0%, transparent 55%)" }}
+              />
+              <div className="relative z-10 flex flex-col items-center">
+                <img src="/logo.png" alt="Leder-Shop" className="h-12 w-auto object-contain mb-2.5" />
+                <span className="font-black text-white text-base tracking-tight">Leder-Shop</span>
+                <div className="flex items-center gap-2 mt-1">
+                  <div className="w-5 h-px bg-[#C49A6C]" />
+                  <span className="text-[#C49A6C] text-[10px] font-bold tracking-[0.2em] uppercase">Admin-Bereich</span>
+                  <div className="w-5 h-px bg-[#C49A6C]" />
+                </div>
+              </div>
             </div>
 
             {/* Form card */}
             <div className="mx-4 my-5 bg-white rounded-2xl shadow-sm border border-gray-100 p-6">
               <div className="flex items-center gap-2 mb-5">
-                <div className="w-8 h-8 rounded-full bg-[#2C5F2E]/10 flex items-center justify-center">
-                  <Shield className="w-4 h-4 text-[#2C5F2E]" />
+                <div className="w-8 h-8 rounded-full bg-[#8B5E3C]/10 flex items-center justify-center">
+                  <Shield className="w-4 h-4 text-[#8B5E3C]" />
                 </div>
                 <h2 className="text-2xl font-bold text-[#1A1A1A]">Anmelden</h2>
               </div>
@@ -422,7 +431,7 @@ export function AdminAuth({ isLightSection = false }: AdminAuthProps) {
                     type="email"
                     value={loginData.email}
                     onChange={(e) => setLoginData((prev) => ({ ...prev, email: e.target.value }))}
-                    placeholder="admin@email.com"
+                    placeholder="E-Mail-Adresse"
                     required
                     className="rounded-full bg-white border-gray-200 h-12 px-5"
                   />
@@ -458,7 +467,7 @@ export function AdminAuth({ isLightSection = false }: AdminAuthProps) {
                     id="rememberMe"
                     checked={rememberMe}
                     onChange={(e) => setRememberMe(e.target.checked)}
-                    className="rounded border-gray-300 text-[#2C5F2E]"
+                    className="rounded border-gray-300 text-[#8B5E3C]"
                   />
                   <Label htmlFor="rememberMe" className="text-sm text-gray-500">7 Tage angemeldet bleiben</Label>
                 </div>
@@ -472,7 +481,7 @@ export function AdminAuth({ isLightSection = false }: AdminAuthProps) {
                 <Button
                   type="submit"
                   disabled={isLoggingIn}
-                  className="w-full h-12 rounded-full bg-[#2C5F2E] hover:bg-[#1A4520] text-white font-semibold text-base"
+                  className="w-full h-12 rounded-full bg-[#8B5E3C] hover:bg-[#6B4226] text-white font-semibold text-base"
                 >
                   {isLoggingIn ? (
                     <div className="animate-spin rounded-full h-5 w-5 border-b-2 border-white" />
@@ -484,7 +493,7 @@ export function AdminAuth({ isLightSection = false }: AdminAuthProps) {
             </div>
 
             <p className="text-center text-sm text-gray-500 pb-6 px-4">
-              Jagd · Angeln · <span className="text-[#2C5F2E] font-semibold">Outdoor</span> · Schweiz
+              <span className="text-[10px] text-[#C0A882] uppercase tracking-widest font-semibold">Leder · Handwerk · Qualität</span>
             </p>
           </DialogContent>
         </Dialog>
@@ -563,7 +572,7 @@ export function AdminAuth({ isLightSection = false }: AdminAuthProps) {
                   setIsProfileOpen(false)
                   router.push("/adminsax")
                 }}
-                className="flex-1 bg-[#2C5F2E] hover:bg-[#1A4520]"
+                className="flex-1 bg-[#8B5E3C] hover:bg-[#6B4226]"
               >
                 Zum Admin-Panel
               </Button>
