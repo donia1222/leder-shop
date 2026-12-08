@@ -377,7 +377,7 @@ export default function ProductPage() {
                   </span>
                   <span className="text-base text-[#999] dark:text-[#A89070] font-medium">CHF</span>
                 </div>
-                <p className="text-xs text-[#999] dark:text-[#A89070] mb-4">* Preise exkl. MwSt., zzgl. Versandkosten</p>
+                <p className="text-xs text-[#999] dark:text-[#A89070] mb-4">* Preise in CHF, zzgl. Versandkosten</p>
                 <button
                   onClick={addToCart}
                   disabled={!inStock}

@@ -383,8 +383,8 @@ export function CheckoutPage({ cart, onBackToStore, onClearCart, onAddToCart, on
 
   const getShippingCost = () => shippingCost
 
-  const getFinalTotal = () => Math.ceil((getTotalPrice() + shippingCost + getMwst()) / 0.5) * 0.5
-  const getMwst = () => Math.round(getTotalPrice() * 0.081 / 0.05) * 0.05
+  // 08/12/2026: Leder-Shop no está dado de alta en el IVA → sin MwSt. Igual que lp_calcular_total en pago_comun.php.
+  const getFinalTotal = () => Math.round((getTotalPrice() + shippingCost) * 100) / 100
 
   // Recalculate shipping when cart or country changes
   useEffect(() => {
@@ -1905,10 +1905,7 @@ export function CheckoutPage({ cart, onBackToStore, onClearCart, onAddToCart, on
                     <span>Zwischensumme:</span>
                     <span>{getTotalPrice().toFixed(2)} CHF</span>
                   </div>
-                  <div className="flex justify-between">
-                    <span>MwSt. 8.1%:</span>
-                    <span>{getMwst().toFixed(2)} CHF</span>
-                  </div>
+                  
                   <div className="flex justify-between">
                     <div>
                       <span>Versand:</span>

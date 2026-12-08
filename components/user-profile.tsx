@@ -730,19 +730,13 @@ export function UserProfile({ onClose, onAccountDeleted }: UserProfileProps) {
       doc.text(`${item.quantity}x`, colQty, y + 4)
       doc.text(`${(Number(item.price) || 0).toFixed(2)} CHF`, colPrice, y + 4, { align: "right" })
       doc.text(`${subtotal.toFixed(2)} CHF`, colTotal, y + 4, { align: "right" })
-      // Steuersatz sub-line
-      const itemMwst = Math.round(subtotal * 0.081 / 0.05) * 0.05
-      doc.setFontSize(7); doc.setTextColor(150, 150, 150)
-      doc.text(`Steuersatz 8.1%: ${itemMwst.toFixed(2)} CHF`, colTotal, y + 9, { align: "right" })
-      doc.setTextColor(40, 40, 40)
       y += rowH
     })
 
     // --- Totales ---
-    const mwstAmount = Math.round(itemsSubtotal * 0.081 / 0.05) * 0.05
+    // 08/12/2026: sin MwSt (no está dado de alta). El total es lo que se cobró de verdad.
     const shippingAmt = Number(order.shipping_cost) || 0
-    const grossTotal = itemsSubtotal + shippingAmt + mwstAmount
-    const roundedTotal = Math.ceil(grossTotal / 0.5) * 0.5
+    const roundedTotal = Number(order.total_amount) || (itemsSubtotal + shippingAmt)
 
     y += 4
     doc.setDrawColor(200, 200, 200)
@@ -753,9 +747,6 @@ export function UserProfile({ onClose, onAccountDeleted }: UserProfileProps) {
     doc.setTextColor(40, 40, 40)
     doc.text("Zwischensumme:", pageW - 55, y)
     doc.text(`${itemsSubtotal.toFixed(2)} CHF`, pageW - margin, y, { align: "right" })
-    y += 7
-    doc.text("MwSt. 8.1%:", pageW - 55, y)
-    doc.text(`${mwstAmount.toFixed(2)} CHF`, pageW - margin, y, { align: "right" })
     y += 7
     doc.text("Versandkosten:", pageW - 55, y)
     doc.text(`${shippingAmt.toFixed(2)} CHF`, pageW - margin, y, { align: "right" })

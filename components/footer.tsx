@@ -86,7 +86,7 @@ Das Angebot in unserem Online-Shop stellt eine unverbindliche Einladung zur Best
 Unser Sortiment umfasst handgemachte Lederartikel aus unserer Werkstatt in Sax, insbesondere: Portemonnaies, Tabaktaschen, Schlüsselanhänger, Handytaschen, Holster und Lederschalen. Da jedes Stück von Hand aus Naturleder gefertigt wird, können Farbe, Maserung und Struktur leicht von den Produktbildern abweichen. Dies ist ein Merkmal echter Handarbeit und kein Mangel.
 
 4. PREISE UND ZAHLUNG
-Alle Preise verstehen sich in Schweizer Franken (CHF) inklusive der gesetzlichen Mehrwertsteuer (MwSt.). Versandkosten werden im Bestellprozess separat ausgewiesen. Die verfügbaren Zahlungsarten (z. B. per Telefon, Kreditkarte oder Vorkasse) werden im Checkout angezeigt. Der Kaufpreis ist mit Abschluss der Bestellung fällig.
+Alle Preise verstehen sich in Schweizer Franken (CHF). Leder-Shop ist nicht mehrwertsteuerpflichtig, es wird keine MwSt. erhoben. Versandkosten werden im Bestellprozess separat ausgewiesen. Die verfügbaren Zahlungsarten (z. B. per Telefon, Kreditkarte oder Vorkasse) werden im Checkout angezeigt. Der Kaufpreis ist mit Abschluss der Bestellung fällig.
 
 5. LIEFERUNG
 Wir liefern ausschliesslich innerhalb der Schweiz. Die Lieferzeit beträgt in der Regel 1–3 Werktage nach Zahlungseingang. Bei Lieferverzögerungen informieren wir Sie unverzüglich. Das Versandrisiko geht mit Übergabe an den Paketdienstleister auf den Käufer über.
@@ -163,7 +163,7 @@ Kauf auf Rechnung & Vorkasse
 Überweisen Sie den Betrag auf unser Bankkonto. Die Kontodaten sehen Sie im Checkout. Bitte geben Sie Ihre Bestellnummer als Verwendungszweck an. Auf Wunsch melden wir uns nach Ihrer Bestellung per E-Mail oder Telefon, um die Zahlung abzustimmen.
 
 Allgemeine Hinweise
-— Alle Preise verstehen sich in Schweizer Franken (CHF) inkl. MwSt.
+— Alle Preise verstehen sich in Schweizer Franken (CHF), ohne MwSt. (nicht mehrwertsteuerpflichtig).
 — Verfügbar sind jeweils die Zahlungsarten, die im Checkout angezeigt werden.
 — Bei Fragen zur Zahlung erreichen Sie uns unter info@leder-shop.ch oder 077 416 73 75.`,
     },
@@ -243,7 +243,7 @@ UNTERNEHMENSFORM
 Einzelunternehmen / Kleinunternehmen nach Schweizer Recht
 
 MEHRWERTSTEUER
-Alle Preise verstehen sich in CHF inklusive der gesetzlichen Schweizer Mehrwertsteuer (MwSt.).
+Leder-Shop ist nicht mehrwertsteuerpflichtig. Alle Preise verstehen sich in CHF, es wird keine Mehrwertsteuer erhoben.
 
 VERANTWORTLICH FÜR DEN INHALT
 Carlos Teixeira, Leder-Shop, 9468 Sax (SG)
@@ -501,7 +501,7 @@ Falls Sie eine beschädigte oder falsche Ware erhalten haben, wenden Sie sich bi
       <div className="bg-[#F5F5F5] dark:bg-[#0d0602] border-t border-[#E0E0E0] dark:border-[#3a2010] py-5">
         <div className="container mx-auto px-4">
           <div className="flex flex-col md:flex-row items-center justify-between gap-3 text-xs text-[#888] dark:text-[#A89070]">
-            <span>* Alle Preise inkl. MwSt., zzgl. Versandkosten</span>
+            <span>* Alle Preise in CHF, zzgl. Versandkosten</span>
             <span className="font-semibold text-xs text-[#555] dark:text-[#B8A080]">Copyright © 2026 Leder-Shop. Alle Rechte vorbehalten.</span>
             <span className="flex items-center gap-2">
               Design:&nbsp;<a href="https://lweb.ch" target="_blank" rel="noopener noreferrer" className="text-[#8B5E3C] font-semibold hover:underline">lweb.ch</a>
