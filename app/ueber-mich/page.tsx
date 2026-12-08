@@ -1,188 +1,28 @@
 "use client"
 
-import { useState, useEffect, useCallback, useRef } from "react"
 import { useRouter } from "next/navigation"
-import { ArrowLeft, ChevronLeft, ChevronRight, Hand, Scissors, Ruler, MessageCircle } from "lucide-react"
+import { ArrowLeft, Hand, Scissors, Ruler, MessageCircle } from "lucide-react"
 
-// ── Slideshow: the leather-making process ──
-// Images live in /public/images/ueber-mich/ (square, 1000x1000)
-const SLIDES: { src: string; title: string; text: string }[] = [
-  {
-    src: "/images/ueber-mich/suisse-1.jpg",
-    title: "Der Zuschnitt",
-    text: "Mit Messer und Lineal schneide ich jedes Teil exakt zu.",
-  },
-  {
-    src: "/images/ueber-mich/suisse-2.jpg",
-    title: "Stichlöcher setzen",
-    text: "Mit Hammer und Locheisen schlage ich jedes Stichloch vor.",
-  },
-  {
-    src: "/images/ueber-mich/suisse-3.jpg",
-    title: "Von Hand genäht",
-    text: "Stich für Stich – mit gewachstem Faden, ganz ohne Maschine.",
-  },
-  {
-    src: "/images/ueber-mich/suisse-4.jpg",
-    title: "Zusammensetzen",
-    text: "Kartenfächer anpassen, verkleben und sauber ausrichten.",
-  },
-  {
-    src: "/images/ueber-mich/suisse-5.jpg",
-    title: "Kanten & Finish",
-    text: "Kanten polieren und mit Bienenwachs pflegen – für ein langes Leben.",
-  },
-  {
-    src: "/images/ueber-mich/suisse-6.jpg",
-    title: "Das fertige Stück",
-    text: "Geprüft, verpackt und bereit – handgemacht in der Schweiz.",
-  },
-]
-
-const AUTOPLAY_MS = 5000
+// ── Bild: Carlos in der Werkstatt ──
+// 08/12/2026: statt der Slideshow (suisse-1…6) nur noch dieses eine Bild.
+const BILD = "/images/ueber-mich/carlos-werkstatt.jpg"
 
 const DASHED_BOX = {
   border: "2px dashed #8B5E3C",
   boxShadow: "inset 0 0 0 3px var(--box-inset), 0 0 0 1px #C49A6C33",
 }
 
-function ProcessSlideshow() {
-  const [active, setActive] = useState(0)
-  const [paused, setPaused] = useState(false)
-  const touchStartX = useRef<number | null>(null)
-  const count = SLIDES.length
-
-  const go = useCallback((i: number) => setActive(((i % count) + count) % count), [count])
-  const next = useCallback(() => go(active + 1), [go, active])
-  const prev = useCallback(() => go(active - 1), [go, active])
-
-  useEffect(() => {
-    if (paused) return
-    const t = setTimeout(next, AUTOPLAY_MS)
-    return () => clearTimeout(t)
-  }, [active, paused, next])
-
-  useEffect(() => {
-    const onKey = (e: KeyboardEvent) => {
-      if (e.key === "ArrowLeft") prev()
-      if (e.key === "ArrowRight") next()
-    }
-    window.addEventListener("keydown", onKey)
-    return () => window.removeEventListener("keydown", onKey)
-  }, [prev, next])
-
+function WerkstattBild() {
   return (
-    <div
-      className="w-full"
-      onMouseEnter={() => setPaused(true)}
-      onMouseLeave={() => setPaused(false)}
-    >
-      <style>{`@keyframes slideProgress { from { width: 0% } to { width: 100% } }`}</style>
-
-      {/* Main stage */}
-      <div
-        className="relative w-full aspect-square rounded-3xl overflow-hidden shadow-2xl bg-[#2D1206] select-none"
-        onTouchStart={(e) => { touchStartX.current = e.touches[0].clientX }}
-        onTouchEnd={(e) => {
-          if (touchStartX.current === null) return
-          const dx = e.changedTouches[0].clientX - touchStartX.current
-          if (Math.abs(dx) > 40) (dx < 0 ? next() : prev())
-          touchStartX.current = null
-        }}
-      >
-        {SLIDES.map((s, i) => (
-          <div
-            key={s.src}
-            className="absolute inset-0 transition-opacity duration-1000 ease-out"
-            style={{ opacity: i === active ? 1 : 0 }}
-            aria-hidden={i !== active}
-          >
-            {/* Slow Ken-Burns zoom on the active slide */}
-            <img
-              src={s.src}
-              alt={s.title}
-              draggable={false}
-              className="w-full h-full object-cover ease-out"
-              style={{
-                transform: i === active ? "scale(1.08)" : "scale(1)",
-                transition: `transform ${AUTOPLAY_MS + 1500}ms ease-out`,
-              }}
-            />
-          </div>
-        ))}
-
-        {/* Gradient for caption legibility */}
-        <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/10 to-transparent pointer-events-none" />
-
-        {/* Step badge */}
-        <div className="absolute top-4 left-4 bg-white/90 dark:bg-[#1a0b04]/90 backdrop-blur-sm rounded-full px-3 py-1 shadow-md">
-          <span className="text-[11px] font-black uppercase tracking-[0.2em] text-[#8B5E3C] dark:text-[#C49A6C] tabular-nums">
-            Schritt {String(active + 1).padStart(2, "0")} / {String(count).padStart(2, "0")}
-          </span>
-        </div>
-
-        {/* Caption */}
-        <div key={active} className="absolute bottom-0 left-0 right-0 p-6 sm:p-8 animate-in fade-in slide-in-from-bottom-4 duration-700">
-          <h3 className="font-script text-white text-4xl sm:text-5xl leading-tight mb-1">{SLIDES[active].title}</h3>
-          <p className="text-white/80 text-sm sm:text-base max-w-sm">{SLIDES[active].text}</p>
-        </div>
-
-        {/* Arrows */}
-        <button
-          onClick={prev}
-          aria-label="Vorheriges Bild"
-          className="absolute left-3 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-white/15 hover:bg-white/35 backdrop-blur-sm flex items-center justify-center transition-colors"
-        >
-          <ChevronLeft className="w-5 h-5 text-white" />
-        </button>
-        <button
-          onClick={next}
-          aria-label="Nächstes Bild"
-          className="absolute right-3 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-white/15 hover:bg-white/35 backdrop-blur-sm flex items-center justify-center transition-colors"
-        >
-          <ChevronRight className="w-5 h-5 text-white" />
-        </button>
-
-        {/* Progress bars */}
-        <div className="absolute top-0 left-0 right-0 flex gap-1.5 p-2">
-          {SLIDES.map((_, i) => (
-            <div key={i} className="flex-1 h-[3px] rounded-full bg-white/25 overflow-hidden">
-              <div
-                key={i === active ? `a-${active}` : `i-${i}`}
-                className="h-full bg-white rounded-full"
-                style={
-                  i < active
-                    ? { width: "100%" }
-                    : i === active
-                      ? {
-                          animation: `slideProgress ${AUTOPLAY_MS}ms linear forwards`,
-                          animationPlayState: paused ? "paused" : "running",
-                        }
-                      : { width: "0%" }
-                }
-              />
-            </div>
-          ))}
-        </div>
-      </div>
-
-      {/* Thumbnails */}
-      <div className="mt-4 grid gap-2" style={{ gridTemplateColumns: `repeat(${count}, minmax(0, 1fr))` }}>
-        {SLIDES.map((s, i) => (
-          <button
-            key={s.src}
-            onClick={() => go(i)}
-            aria-label={s.title}
-            className={`relative aspect-square rounded-xl overflow-hidden transition-all duration-300 ${
-              i === active
-                ? "ring-2 ring-[#8B5E3C] ring-offset-2 ring-offset-[#FAF7F4] dark:ring-offset-[#120804] opacity-100"
-                : "opacity-50 hover:opacity-90"
-            }`}
-          >
-            <img src={s.src} alt="" className="w-full h-full object-cover" draggable={false} />
-          </button>
-        ))}
-      </div>
+    <div className="relative w-full aspect-square rounded-3xl overflow-hidden shadow-2xl bg-[#2D1206]">
+      <img
+        src={BILD}
+        alt="Carlos in seiner Werkstatt in Sax mit einem handgemachten Portemonnaie – Leder-shop.ch"
+        width={1000}
+        height={1000}
+        draggable={false}
+        className="w-full h-full object-cover select-none"
+      />
     </div>
   )
 }
@@ -210,13 +50,13 @@ export default function UeberMichPage() {
         </div>
       </div>
 
-      {/* ── Intro + slideshow ── */}
+      {/* ── Intro + Bild ── */}
       <div className="container mx-auto px-4 lg:px-8 py-12 lg:py-20">
         <div className="grid lg:grid-cols-2 gap-10 lg:gap-16 items-center">
 
-          {/* Slideshow */}
+          {/* Bild */}
           <div className="w-full max-w-md mx-auto lg:max-w-none order-2 lg:order-1">
-            <ProcessSlideshow />
+            <WerkstattBild />
           </div>
 
           {/* Text */}
