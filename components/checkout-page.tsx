@@ -1146,7 +1146,7 @@ export function CheckoutPage({ cart, onBackToStore, onClearCart, onAddToCart, on
                   <p>Betrag: <strong>{orderDetails?.total?.toFixed(2)} CHF</strong></p>
                   <p>Bestellnummer: <strong className="font-mono">{orderDetails?.id}</strong></p>
                 </div>
-                <p className="text-gray-400 text-xs mt-3">Rufen Sie uns an oder schreiben Sie uns – wir vereinbaren die Zahlung direkt mit Ihnen (z.B. TWINT oder andere App). Bitte geben Sie dabei Ihre Bestellnummer an.</p>
+                <p className="text-gray-400 text-xs mt-3">Rufen Sie uns an oder schreiben Sie uns – wir vereinbaren die Zahlung direkt mit Ihnen. Bitte geben Sie dabei Ihre Bestellnummer an.</p>
               </div>
             )}
 
@@ -2028,7 +2028,6 @@ export function CheckoutPage({ cart, onBackToStore, onClearCart, onAddToCart, on
                       <div className="flex-1">
                         <div className="flex items-center flex-wrap gap-x-2 gap-y-1">
                           <span className="font-semibold text-gray-900 dark:text-[#FAF7F4]">Per Telefon</span>
-                          <span className="text-[10px] bg-gray-100 dark:bg-[#3a2010] text-gray-500 dark:text-[#D4C0A0] font-bold px-1.5 py-0.5 rounded">z.B. TWINT oder andere App</span>
                         </div>
                         <p className="text-sm text-gray-600 dark:text-[#D4C0A0] mt-1">
                           Nach der Bestellung erhalten Sie unsere Telefonnummer – die Zahlung vereinbaren wir direkt mit Ihnen.
@@ -2104,7 +2103,7 @@ export function CheckoutPage({ cart, onBackToStore, onClearCart, onAddToCart, on
                 {paymentMethod === "twint" && (
                   <div className="mb-4 bg-[#FAF3EB] dark:bg-[#2D1206] border border-[#E8D9C8] dark:border-[#3a2010] rounded-xl p-4 text-sm text-[#6B4226] dark:text-[#D4C0A0]">
                     <p>
-                      Nach der Bestellung erhalten Sie unsere Telefonnummer – die Zahlung vereinbaren wir direkt mit Ihnen (z.B. TWINT oder andere App).
+                      Nach der Bestellung erhalten Sie unsere Telefonnummer – die Zahlung vereinbaren wir direkt mit Ihnen.
                     </p>
                     {paymentSettings.twint_phone && (
                       <p className="mt-1">Nummer: <strong className="font-bold">{paymentSettings.twint_phone}</strong></p>
@@ -2317,7 +2316,7 @@ export function CheckoutPage({ cart, onBackToStore, onClearCart, onAddToCart, on
               )}
               {paySettings.enable_twint && (
                 <div className="h-9 px-3 rounded-lg bg-black flex items-center shadow-sm">
-                  <img src="/twint-logo.svg" alt="TWINT" className="h-7 w-auto" />
+                  <img src="/twint-logo.svg" alt="Per Telefon" className="h-7 w-auto" />
                 </div>
               )}
               {paySettings.enable_stripe && (

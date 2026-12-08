@@ -4,7 +4,7 @@ import { useState, useEffect } from "react"
 import { useRouter } from "next/navigation"
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog"
 import { AdminLoginButton } from "@/components/admin-auth"
-import { Facebook, Twitter, Instagram, Newspaper, ArrowRight, Download, ShieldCheck } from "lucide-react"
+import { Newspaper, ArrowRight, Download, ShieldCheck } from "lucide-react"
 
 const API_BASE_URL = "https://web.lweb.ch/ledershop"
 
@@ -16,6 +16,7 @@ export function Footer() {
     enable_stripe: boolean
     enable_twint: boolean
     enable_invoice: boolean
+    twint_phone: string
   } | null>(null)
 
   useEffect(() => {
@@ -28,6 +29,7 @@ export function Footer() {
             enable_paypal: !!s.enable_paypal,
             enable_stripe: !!s.enable_stripe,
             enable_twint: !!s.enable_twint,
+            twint_phone: typeof s.twint_phone === "string" ? s.twint_phone : "",
             enable_invoice: s.enable_invoice !== false,
           })
         }
@@ -84,7 +86,7 @@ Das Angebot in unserem Online-Shop stellt eine unverbindliche Einladung zur Best
 Unser Sortiment umfasst handgemachte Lederartikel aus unserer Werkstatt in Sax, insbesondere: Portemonnaies, Tabaktaschen, Schlüsselanhänger, Handytaschen, Holster und Lederschalen. Da jedes Stück von Hand aus Naturleder gefertigt wird, können Farbe, Maserung und Struktur leicht von den Produktbildern abweichen. Dies ist ein Merkmal echter Handarbeit und kein Mangel.
 
 4. PREISE UND ZAHLUNG
-Alle Preise verstehen sich in Schweizer Franken (CHF) inklusive der gesetzlichen Mehrwertsteuer (MwSt.). Versandkosten werden im Bestellprozess separat ausgewiesen. Die verfügbaren Zahlungsarten (z. B. per Telefon mit TWINT, Kreditkarte oder Vorkasse) werden im Checkout angezeigt. Der Kaufpreis ist mit Abschluss der Bestellung fällig.
+Alle Preise verstehen sich in Schweizer Franken (CHF) inklusive der gesetzlichen Mehrwertsteuer (MwSt.). Versandkosten werden im Bestellprozess separat ausgewiesen. Die verfügbaren Zahlungsarten (z. B. per Telefon, Kreditkarte oder Vorkasse) werden im Checkout angezeigt. Der Kaufpreis ist mit Abschluss der Bestellung fällig.
 
 5. LIEFERUNG
 Wir liefern ausschliesslich innerhalb der Schweiz. Die Lieferzeit beträgt in der Regel 1–3 Werktage nach Zahlungseingang. Bei Lieferverzögerungen informieren wir Sie unverzüglich. Das Versandrisiko geht mit Übergabe an den Paketdienstleister auf den Käufer über.
@@ -111,7 +113,7 @@ Sollten einzelne Bestimmungen dieser AGB unwirksam sein, bleibt die Wirksamkeit 
 Diese Datenschutzerklärung informiert Sie gemäss dem Schweizer Datenschutzgesetz (DSG) sowie der EU-Datenschutz-Grundverordnung (DSGVO) über die Verarbeitung Ihrer personenbezogenen Daten.
 
 1. VERANTWORTLICHE STELLE
-Leder-Shop
+Leder-Shop, Inhaber Carlos Teixeira
 9468 Sax (SG), Schweiz
 Telefon: 077 416 73 75
 E-Mail: info@leder-shop.ch
@@ -126,7 +128,7 @@ Wir verwenden Ihre Daten ausschliesslich für folgende Zwecke: Abwicklung und Be
 Die Verarbeitung Ihrer Daten erfolgt zur Vertragserfüllung (Art. 6 Abs. 1 lit. b DSGVO), zur Erfüllung rechtlicher Verpflichtungen (Art. 6 Abs. 1 lit. c DSGVO) sowie auf Basis unseres berechtigten Interesses an einem sicheren und effizienten Shopbetrieb (Art. 6 Abs. 1 lit. f DSGVO).
 
 5. WEITERGABE VON DATEN
-Ihre Daten werden nur an Dritte weitergegeben, soweit dies für die Vertragsabwicklung notwendig ist (z. B. Paketdienstleister für die Lieferung, Zahlungsanbieter wie Stripe, PayPal oder TWINT). Eine Weitergabe zu Werbezwecken an Dritte findet nicht statt.
+Ihre Daten werden nur an Dritte weitergegeben, soweit dies für die Vertragsabwicklung notwendig ist (z. B. Paketdienstleister für die Lieferung, Zahlungsanbieter wie Stripe oder PayPal). Eine Weitergabe zu Werbezwecken an Dritte findet nicht statt.
 
 6. DATENSICHERHEIT
 Wir setzen technische und organisatorische Sicherheitsmassnahmen ein, um Ihre Daten vor Verlust, Manipulation und unberechtigtem Zugriff zu schützen. Unser Online-Shop ist durch SSL/TLS-Verschlüsselung gesichert.
@@ -147,8 +149,9 @@ Wir behalten uns vor, diese Datenschutzerklärung bei Bedarf anzupassen. Stand: 
       title: "Zahlungsarten",
       content: `Leder-Shop akzeptiert folgende Zahlungsmittel:
 
-Per Telefon (z.B. TWINT oder andere App)
-Nach der Bestellung erhalten Sie unsere Telefonnummer – die Zahlung vereinbaren wir direkt mit Ihnen (z.B. TWINT oder andere App). Bitte geben Sie dabei Ihre Bestellnummer an.
+Per Telefon
+Nach der Bestellung erhalten Sie unsere Telefonnummer – die Zahlung vereinbaren wir direkt mit Ihnen.
+Nummer: ${paySettings?.twint_phone || "077 416 73 75"}
 
 Kreditkarte (VISA / Mastercard / American Express)
 Bezahlen Sie direkt im Checkout mit Ihrer Kredit- oder Debitkarte. Die Zahlung wird über unseren Zahlungsanbieter Stripe verschlüsselt (SSL) abgewickelt. Ihre Kartendaten werden nicht bei uns gespeichert.
@@ -222,13 +225,13 @@ Mo – Fr: 13:30 – 18:30 | Sa: 10:00 – 16:00
 
 BETREIBER DES ONLINE-SHOPS
 Leder-Shop
+Inhaber: Carlos Teixeira
 9468 Sax (SG)
 Kanton St. Gallen, Schweiz
 
 KONTAKT
 Telefon: 077 416 73 75
 E-Mail: info@leder-shop.ch
-Website: www.usfh.ch
 
 ÖFFNUNGSZEITEN
 Montag – Donnerstag: 13:30 – 18:30 Uhr
@@ -243,7 +246,7 @@ MEHRWERTSTEUER
 Alle Preise verstehen sich in CHF inklusive der gesetzlichen Schweizer Mehrwertsteuer (MwSt.).
 
 VERANTWORTLICH FÜR DEN INHALT
-Leder-Shop, 9468 Sax (SG)
+Carlos Teixeira, Leder-Shop, 9468 Sax (SG)
 
 WEBDESIGN & UMSETZUNG
 lweb.ch – Webdesign & Digitalagentur
@@ -255,7 +258,7 @@ Trotz sorgfältiger inhaltlicher Kontrolle übernehmen wir keine Haftung für di
 ANWENDBARES RECHT
 Es gilt ausschliesslich Schweizer Recht. Gerichtsstand ist Sax, Kanton St. Gallen.
 
-Stand: Februar 2026`,
+Stand: Dezember 2026`,
     },
     rueckgabe: {
       title: "Versand & Rückgabe",
@@ -281,7 +284,7 @@ Leder-Shop
 Die Rücksendekosten trägt der Käufer. Wir empfehlen, die Sendung versichert zu verschicken.
 
 6. ERSTATTUNG
-Nach Erhalt und Prüfung der zurückgesandten Ware erstatten wir den Kaufpreis innerhalb von 14 Tagen auf dem ursprünglichen Zahlungsweg. Bei TWINT, PayPal sowie Kredit- und Debitkarten erfolgt die Gutschrift direkt auf das verwendete Konto.
+Nach Erhalt und Prüfung der zurückgesandten Ware erstatten wir den Kaufpreis innerhalb von 14 Tagen auf dem ursprünglichen Zahlungsweg. Bei PayPal sowie Kredit- und Debitkarten erfolgt die Gutschrift direkt auf das verwendete Konto; bei Zahlung per Telefon vereinbaren wir die Rückerstattung direkt mit Ihnen.
 
 7. BESCHÄDIGTE ODER FALSCHE LIEFERUNG
 Falls Sie eine beschädigte oder falsche Ware erhalten haben, wenden Sie sich bitte umgehend an uns. Wir übernehmen in diesem Fall die Rücksendekosten und liefern Ihnen die korrekte Ware auf dem schnellsten Weg zu.`,
@@ -308,7 +311,7 @@ Falls Sie eine beschädigte oder falsche Ware erhalten haben, wenden Sie sich bi
               )}
               {paySettings.enable_twint && (
                 <div className="h-9 px-3 rounded-lg bg-black flex items-center shadow-sm">
-                  <img src="/twint-logo.svg" alt="TWINT" className="h-7 w-auto" />
+                  <img src="/twint-logo.svg" alt="Per Telefon" className="h-7 w-auto" />
                 </div>
               )}
               {paySettings.enable_stripe && (
@@ -332,27 +335,6 @@ Falls Sie eine beschädigte oder falsche Ware erhalten haben, wenden Sie sich bi
           </div>
         </div>
       )}
-
-      {/* ── Social icons ── */}
-      <div className="border-b border-[#E0E0E0] dark:border-[#3a2010] py-4 bg-white dark:bg-[#1a0b04]">
-        <div className="container mx-auto px-4 flex justify-center gap-6">
-          {[
-            { Icon: Facebook, href: "https://www.facebook.com/usfh.ch" },
-            { Icon: Twitter, href: null },
-            { Icon: Instagram, href: null },
-          ].map(({ Icon, href }, i) =>
-            href ? (
-              <a key={i} href={href} target="_blank" rel="noopener noreferrer" className="w-9 h-9 flex items-center justify-center text-[#666] hover:text-[#8B5E3C] transition-colors">
-                <Icon className="w-5 h-5" />
-              </a>
-            ) : (
-              <button key={i} className="w-9 h-9 flex items-center justify-center text-[#666] hover:text-[#8B5E3C] transition-colors">
-                <Icon className="w-5 h-5" />
-              </button>
-            )
-          )}
-        </div>
-      </div>
 
       {/* ── Footer columns ── */}
       <div className="bg-white dark:bg-[#1a0b04] border-t border-[#E8E8E8] dark:border-[#3a2010] py-14">

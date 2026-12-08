@@ -57,7 +57,7 @@ export function Header({ onCartOpen, cartCount = 0 }: HeaderProps) {
         const reader = new FileReader()
         reader.onloadend = function () {
           const base64data = (reader.result as string).split(",")[1]
-          const vcard = `BEGIN:VCARD\nVERSION:3.0\nFN:Leder-Shop\nORG:Leder-Shop\nTITLE:LEDER · HANDWERK · QUALITÄT\nADR:;;;Sax;SG;9468;Switzerland\nTEL:+41786066105\nEMAIL:info@usfh.ch\nURL:https://usfh.ch\nPHOTO;ENCODING=b;TYPE=PNG:${base64data}\nEND:VCARD`
+          const vcard = `BEGIN:VCARD\nVERSION:3.0\nFN:Leder-Shop\nORG:Leder-Shop\nTITLE:LEDER · HANDWERK · QUALITÄT\nADR:;;;Sax;SG;9468;Switzerland\nTEL:+41774167375\nEMAIL:info@leder-shop.ch\nURL:https://leder-shop.ch\nPHOTO;ENCODING=b;TYPE=PNG:${base64data}\nEND:VCARD`
           const link = document.createElement("a")
           link.href = URL.createObjectURL(new Blob([vcard], { type: "text/vcard;charset=utf-8" }))
           link.download = "Leder-Shop.vcf"
@@ -66,7 +66,7 @@ export function Header({ onCartOpen, cartCount = 0 }: HeaderProps) {
         reader.readAsDataURL(blob)
       })
       .catch(() => {
-        const vcard = `BEGIN:VCARD\nVERSION:3.0\nFN:Leder-Shop\nORG:Leder-Shop\nTITLE:LEDER · HANDWERK · QUALITÄT\nADR:;;;Sax;SG;9468;Switzerland\nTEL:+41786066105\nEMAIL:info@usfh.ch\nURL:https://usfh.ch\nEND:VCARD`
+        const vcard = `BEGIN:VCARD\nVERSION:3.0\nFN:Leder-Shop\nORG:Leder-Shop\nTITLE:LEDER · HANDWERK · QUALITÄT\nADR:;;;Sax;SG;9468;Switzerland\nTEL:+41774167375\nEMAIL:info@leder-shop.ch\nURL:https://leder-shop.ch\nEND:VCARD`
         const link = document.createElement("a")
         link.href = URL.createObjectURL(new Blob([vcard], { type: "text/vcard;charset=utf-8" }))
         link.download = "Leder-Shop.vcf"
