@@ -193,30 +193,27 @@ Bei Fragen: info@leder-shop.ch`,
     },
     ueberuns: {
       title: "Über uns",
-      content: `Leder-Shop
-Ihr Schweizer Spezialist für handgemachte Lederartikel
+      content: `Leder-Shop – Handgemachte Lederartikel aus Sax
 
-Wer wir sind
-Leder-Shop ist ein familiengeführtes Fachgeschäft mit Sitz in Sax, Kanton St. Gallen. Wir sind Ihr verlässlicher Partner für hochwertige handgemachte Lederartikel – mit persönlicher Beratung und einem sorgfältig kuratierten Sortiment aus echtem Leder.
+Grüezi, ich bin Carlos Teixeira
+Seit 2015 fertige ich in meiner kleinen Werkstatt in Sax (SG) Lederartikel – jedes Stück von Hand, vom Zuschnitt bis zur polierten Kante. Leder-Shop ist kein grosses Geschäft, sondern meine Leidenschaft: Ich mache alles selbst.
 
-Was uns auszeichnet
-Unser Team besteht aus passionierten Handwerkern und Lederliebhabern, die ihre Produkte selbst kennen und lieben. Jedes Stück wird mit Sorgfalt und Leidenschaft gefertigt – Qualität vor Quantität.
+Wie ich arbeite
+Ich wähle jede Haut sorgfältig aus, schneide zu, punziere, nähe von Hand und poliere die Kanten, bis alles stimmt. So entstehen Stücke mit Charakter, die mit den Jahren nur schöner werden. Weil alles Handarbeit aus Naturleder ist, ist jedes Stück ein Unikat.
 
-Unser Sortiment
-— Portemonnaies & Geldbörsen: Handgefertigte Lederportemonnaies verschiedener Stile
-— Handtaschen & Shopper: Damen- und Herrentaschen aus echtem Leder
-— Rucksäcke: Lederrucksäcke für Freizeit und Business
-— Gürtel: Echtledergürtel in verschiedenen Breiten und Farben
-— Aktentaschen: Klassische Businesstaschen und Briefcases
-— Accessoires: Schlüsseletui, Kartenetui, Armbänder und mehr
-— Lederpflege: Pflegeprodukte und Zubehör für lange Freude an Ihren Artikeln
+Was ich mache
+— Portemonnaies, klassisch oder minimal
+— Tabaktaschen und Handytaschen
+— Schlüsselanhänger
+— Holster
+— Lederschalen
+— Einzelstücke und Anfertigungen nach Mass
 
-Unsere Werte
-Wir legen grössten Wert auf Schweizer Qualitätsstandards, seriöse Beratung und echte Handwerkskunst.
+Nach Mass
+Sie haben eine eigene Idee, möchten ein Geschenk oder ein liebgewonnenes Stück ersetzen? Erzählen Sie mir davon – ich fertige gerne nach Ihren Wünschen.
 
-Besuchen Sie uns
-9468 Sax (SG)
-Mo – Fr: 13:30 – 18:30 | Sa: 10:00 – 16:00
+Kontakt
+Leder-Shop, Carlos Teixeira, 9468 Sax (SG)
 📞 077 416 73 75 | info@leder-shop.ch`,
     },
     impressum: {
@@ -232,12 +229,6 @@ Kanton St. Gallen, Schweiz
 KONTAKT
 Telefon: 077 416 73 75
 E-Mail: info@leder-shop.ch
-
-ÖFFNUNGSZEITEN
-Montag – Donnerstag: 13:30 – 18:30 Uhr
-Freitag: 13:30 – 18:30 Uhr
-Samstag: 10:00 – 16:00 Uhr
-Sonntag: Geschlossen
 
 UNTERNEHMENSFORM
 Einzelunternehmen / Kleinunternehmen nach Schweizer Recht
