@@ -143,6 +143,18 @@ export function AdminAuth({ isLightSection = false }: AdminAuthProps) {
               sessionDuration: calculateSessionDuration(loginState.timestamp),
             })
             console.log("🎉 Sesión restaurada exitosamente")
+            // 08/12/2026: el localStorage solo es un recuerdo; quien decide es el servidor.
+            // Una sesión vieja (de antes del login de servidor) o caducada se borra aquí,
+            // si no el footer dice «conectado» y /adminsax te devuelve a la portada.
+            fetch("/api/panel/yo", { cache: "no-store" })
+              .then((r) => {
+                if (r.status === 401) {
+                  localStorage.removeItem("admin-login-state")
+                  setIsLoggedIn(false)
+                  setAdminProfile({ email: "", loginTime: "", sessionDuration: "" })
+                }
+              })
+              .catch(() => {})
             return true
           } else {
             console.log("❌ Sesión expirada, limpiando localStorage")
