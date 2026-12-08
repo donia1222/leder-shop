@@ -84,7 +84,7 @@ Das Angebot in unserem Online-Shop stellt eine unverbindliche Einladung zur Best
 Unser Sortiment umfasst handgemachte Lederartikel aus unserer Werkstatt in Sax, insbesondere: Portemonnaies, Tabaktaschen, Schlüsselanhänger, Handytaschen, Holster und Lederschalen. Da jedes Stück von Hand aus Naturleder gefertigt wird, können Farbe, Maserung und Struktur leicht von den Produktbildern abweichen. Dies ist ein Merkmal echter Handarbeit und kein Mangel.
 
 4. PREISE UND ZAHLUNG
-Alle Preise verstehen sich in Schweizer Franken (CHF) inklusive der gesetzlichen Mehrwertsteuer (MwSt.). Versandkosten werden im Bestellprozess separat ausgewiesen. Die verfügbaren Zahlungsarten (z. B. TWINT, Kreditkarte oder Vorkasse) werden im Checkout angezeigt. Der Kaufpreis ist mit Abschluss der Bestellung fällig.
+Alle Preise verstehen sich in Schweizer Franken (CHF) inklusive der gesetzlichen Mehrwertsteuer (MwSt.). Versandkosten werden im Bestellprozess separat ausgewiesen. Die verfügbaren Zahlungsarten (z. B. per Telefon mit TWINT, Kreditkarte oder Vorkasse) werden im Checkout angezeigt. Der Kaufpreis ist mit Abschluss der Bestellung fällig.
 
 5. LIEFERUNG
 Wir liefern ausschliesslich innerhalb der Schweiz. Die Lieferzeit beträgt in der Regel 1–3 Werktage nach Zahlungseingang. Bei Lieferverzögerungen informieren wir Sie unverzüglich. Das Versandrisiko geht mit Übergabe an den Paketdienstleister auf den Käufer über.
@@ -147,8 +147,8 @@ Wir behalten uns vor, diese Datenschutzerklärung bei Bedarf anzupassen. Stand: 
       title: "Zahlungsarten",
       content: `Leder-Shop akzeptiert folgende Zahlungsmittel:
 
-TWINT
-Bezahlen Sie bequem mit der TWINT-App auf Ihrem Smartphone. Im Checkout sehen Sie den Betrag und unsere TWINT-Nummer. Bitte geben Sie Ihre Bestellnummer als Referenz an, damit wir Ihre Zahlung zuordnen können.
+Per Telefon (z.B. TWINT oder andere App)
+Nach der Bestellung erhalten Sie unsere Telefonnummer – die Zahlung vereinbaren wir direkt mit Ihnen (z.B. TWINT oder andere App). Bitte geben Sie dabei Ihre Bestellnummer an.
 
 Kreditkarte (VISA / Mastercard / American Express)
 Bezahlen Sie direkt im Checkout mit Ihrer Kredit- oder Debitkarte. Die Zahlung wird über unseren Zahlungsanbieter Stripe verschlüsselt (SSL) abgewickelt. Ihre Kartendaten werden nicht bei uns gespeichert.

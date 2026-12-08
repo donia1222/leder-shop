@@ -1117,11 +1117,11 @@ export function CheckoutPage({ cart, onBackToStore, onClearCart, onAddToCart, on
       <div className="min-h-screen bg-gradient-to-br from-green-50 to-emerald-100 flex items-center justify-center p-4">
         <Card className="max-w-2xl w-full rounded-2xl shadow-lg border-0">
           <CardContent className="text-center p-12">
-            <CheckCircle className="w-24 h-24 text-[#2C5F2E] mx-auto mb-6" />
-            <h1 className="text-4xl font-black text-[#2C5F2E] mb-4">Bestellung erfolgreich!</h1>
+            <CheckCircle className="w-24 h-24 text-[#8B5E3C] mx-auto mb-6" />
+            <h1 className="text-4xl font-black text-[#8B5E3C] mb-4">Bestellung erfolgreich!</h1>
             <p className="text-xl text-gray-600 mb-6">
               {orderDetails?.status === "TWINT_PENDING"
-                ? "Bitte führen Sie jetzt die TWINT-Zahlung durch."
+                ? "Wir vereinbaren die Zahlung direkt mit Ihnen – unsere Telefonnummer finden Sie unten."
                 : orderDetails?.status === "INVOICE_SENT"
                   ? "Vielen Dank! Bitte überweisen Sie den Betrag mit Ihrer Bestellnummer als Referenz."
                   : "Vielen Dank für Ihre Bestellung! Sie erhalten in Kürze eine Bestätigungs-E-Mail."
@@ -1136,15 +1136,17 @@ export function CheckoutPage({ cart, onBackToStore, onClearCart, onAddToCart, on
             </div>
 
             {/* TWINT payment instructions */}
-            {orderDetails?.status === "TWINT_PENDING" && paymentSettings.twint_phone && (
+            {orderDetails?.status === "TWINT_PENDING" && (
               <div className="bg-gray-900 text-white rounded-xl p-5 mb-4 text-left">
-                <p className="font-bold text-lg mb-3">📱 TWINT-Zahlung</p>
+                <p className="font-bold text-lg mb-3">📱 Zahlung per Telefon</p>
                 <div className="space-y-2 text-sm">
-                  <p>Empfänger-Nummer: <span className="font-black text-xl block mt-0.5">{paymentSettings.twint_phone}</span></p>
+                  {paymentSettings.twint_phone && (
+                    <p>Unsere Telefonnummer: <a href={`tel:${paymentSettings.twint_phone.replace(/[^0-9+]/g, "")}`} className="font-black text-xl block mt-0.5 text-white underline-offset-4 hover:underline">{paymentSettings.twint_phone}</a></p>
+                  )}
                   <p>Betrag: <strong>{orderDetails?.total?.toFixed(2)} CHF</strong></p>
-                  <p>Verwendungszweck / Referenz: <strong className="font-mono">{orderDetails?.id}</strong></p>
+                  <p>Bestellnummer: <strong className="font-mono">{orderDetails?.id}</strong></p>
                 </div>
-                <p className="text-gray-400 text-xs mt-3">Bitte geben Sie die Bestellnummer als Verwendungszweck an, damit wir Ihre Zahlung zuordnen können.</p>
+                <p className="text-gray-400 text-xs mt-3">Rufen Sie uns an oder schreiben Sie uns – wir vereinbaren die Zahlung direkt mit Ihnen (z.B. TWINT oder andere App). Bitte geben Sie dabei Ihre Bestellnummer an.</p>
               </div>
             )}
 
@@ -1171,7 +1173,7 @@ export function CheckoutPage({ cart, onBackToStore, onClearCart, onAddToCart, on
 
             <div className="space-y-4">
               <p className="text-gray-600">Ihre Bestellung wird innerhalb von 2-3 Werktagen versendet.</p>
-              <Button onClick={onBackToStore} className="bg-[#2C5F2E] hover:bg-[#1A4520] rounded-full px-8">
+              <Button onClick={onBackToStore} className="bg-[#8B5E3C] hover:bg-[#6B4226] rounded-full px-8">
                 Zurück zum Shop
               </Button>
             </div>
@@ -1192,7 +1194,7 @@ export function CheckoutPage({ cart, onBackToStore, onClearCart, onAddToCart, on
               Es gab ein Problem beim Verarbeiten Ihrer Zahlung. Bitte versuchen Sie es erneut.
             </p>
             <div className="space-y-4">
-              <Button onClick={() => setOrderStatus("pending")} className="bg-[#2C5F2E] hover:bg-[#1A4520] rounded-full px-8">
+              <Button onClick={() => setOrderStatus("pending")} className="bg-[#8B5E3C] hover:bg-[#6B4226] rounded-full px-8">
                 Erneut versuchen
               </Button>
               <Button onClick={onBackToStore} variant="outline">
@@ -1225,7 +1227,7 @@ export function CheckoutPage({ cart, onBackToStore, onClearCart, onAddToCart, on
             </div>
           </div>
           <div className="flex items-center gap-2 text-xs text-[#888]">
-            <Shield className="w-4 h-4 text-[#2C5F2E]" />
+            <Shield className="w-4 h-4 text-[#8B5E3C]" />
             <span>SSL gesichert</span>
           </div>
         </div>
@@ -1233,16 +1235,16 @@ export function CheckoutPage({ cart, onBackToStore, onClearCart, onAddToCart, on
       <div className="container mx-auto px-4 max-w-7xl py-8">
 
           {isLoggedIn && currentUser && (
-            <div className="flex items-center justify-between gap-4 bg-[#F8FAF8] dark:bg-[#1a0b04] border border-[#2C5F2E]/20 dark:border-[#3a2010] rounded-2xl px-5 py-4 mb-8">
+            <div className="flex items-center justify-between gap-4 bg-[#F8FAF8] dark:bg-[#1a0b04] border border-[#8B5E3C]/20 dark:border-[#3a2010] rounded-2xl px-5 py-4 mb-8">
               {/* Avatar + info */}
               <div className="flex items-center gap-3">
-                <div className="w-10 h-10 rounded-full bg-[#2C5F2E] flex items-center justify-center flex-shrink-0">
+                <div className="w-10 h-10 rounded-full bg-[#8B5E3C] flex items-center justify-center flex-shrink-0">
                   <span className="text-white text-sm font-black">
                     {currentUser.firstName?.[0]?.toUpperCase()}{currentUser.lastName?.[0]?.toUpperCase()}
                   </span>
                 </div>
                 <div>
-                  <p className="text-[11px] font-semibold text-[#2C5F2E] uppercase tracking-widest">Angemeldet</p>
+                  <p className="text-[11px] font-semibold text-[#8B5E3C] uppercase tracking-widest">Angemeldet</p>
                   <p className="font-black text-[#1A1A1A] dark:text-[#FAF7F4] text-sm leading-tight">{currentUser.firstName} {currentUser.lastName}</p>
                   <p className="text-xs text-[#888] dark:text-[#A89070]">{currentUser.email}</p>
                 </div>
@@ -1251,7 +1253,7 @@ export function CheckoutPage({ cart, onBackToStore, onClearCart, onAddToCart, on
               <div className="flex items-center gap-2 flex-shrink-0">
                 <button
                   onClick={() => router.push("/profile?back=" + encodeURIComponent(window.location.pathname + window.location.search))}
-                  className="flex flex-col items-center gap-0.5 px-3 py-1.5 rounded-xl border border-[#2C5F2E]/30 text-[#2C5F2E] hover:bg-[#2C5F2E] hover:text-white transition-colors"
+                  className="flex flex-col items-center gap-0.5 px-3 py-1.5 rounded-xl border border-[#8B5E3C]/30 text-[#8B5E3C] hover:bg-[#8B5E3C] hover:text-white transition-colors"
                 >
                   <User className="w-4 h-4" />
                   <span className="text-[9px] font-semibold leading-none sm:hidden">Profil</span>
@@ -1275,7 +1277,7 @@ export function CheckoutPage({ cart, onBackToStore, onClearCart, onAddToCart, on
               <CardHeader>
                 <CardTitle className="flex items-center justify-between text-xl">
                   <div className="flex items-center">
-                    <User className="w-5 h-5 mr-2 text-[#2C5F2E]" />
+                    <User className="w-5 h-5 mr-2 text-[#8B5E3C]" />
                     Persönliche Daten
                   </div>
                   {!isLoggedIn && (
@@ -1371,13 +1373,13 @@ export function CheckoutPage({ cart, onBackToStore, onClearCart, onAddToCart, on
                         }}
                       />
                       <Label htmlFor="showLogin" className="flex items-center cursor-pointer">
-                        <User className="w-4 h-4 mr-2 text-[#2C5F2E]" />
+                        <User className="w-4 h-4 mr-2 text-[#8B5E3C]" />
                         Ich habe bereits ein Konto - Anmelden
                       </Label>
                     </div>
 
                     {showLogin && (
-                      <div className="space-y-4 bg-[#F0F9F0] p-4 rounded-xl border border-[#2C5F2E]/15">
+                      <div className="space-y-4 bg-[#FAF3EB] p-4 rounded-xl border border-[#8B5E3C]/15">
                         <div>
                           <Label htmlFor="loginEmail">E-Mail *</Label>
                           <Input
@@ -1399,7 +1401,7 @@ export function CheckoutPage({ cart, onBackToStore, onClearCart, onAddToCart, on
                               variant="link"
                               size="sm"
                               onClick={openPasswordReset}
-                              className="text-xs text-[#2C5F2E] hover:text-[#1A4520] p-0 h-auto"
+                              className="text-xs text-[#8B5E3C] hover:text-[#6B4226] p-0 h-auto"
                             >
                               Passwort vergessen?
                             </Button>
@@ -1431,7 +1433,7 @@ export function CheckoutPage({ cart, onBackToStore, onClearCart, onAddToCart, on
                           <Button
                             onClick={handleLogin}
                             disabled={isLoggingIn || !loginData.email || !loginData.password}
-                            className="w-full bg-[#2C5F2E] hover:bg-[#1A4520] text-white"
+                            className="w-full bg-[#8B5E3C] hover:bg-[#6B4226] text-white"
                           >
                             {isLoggingIn ? (
                               <>
@@ -1460,11 +1462,11 @@ export function CheckoutPage({ cart, onBackToStore, onClearCart, onAddToCart, on
                           </div>
                         )}
 
-                        <div className="bg-[#F0F9F0] p-3 rounded-xl border border-[#2C5F2E]/15">
-                          <p className="text-sm text-[#2C5F2E] font-semibold">
+                        <div className="bg-[#FAF3EB] p-3 rounded-xl border border-[#8B5E3C]/15">
+                          <p className="text-sm text-[#8B5E3C] font-semibold">
                             Nach der Anmeldung:
                           </p>
-                          <ul className="text-sm text-[#2C5F2E]/80 mt-1 space-y-1">
+                          <ul className="text-sm text-[#8B5E3C]/80 mt-1 space-y-1">
                             <li>• Ihre Daten werden automatisch ausgefüllt</li>
                             <li>• Schnellerer Checkout-Prozess</li>
                             <li>• Zugriff auf Ihr Profil und Bestellhistorie</li>
@@ -1480,7 +1482,7 @@ export function CheckoutPage({ cart, onBackToStore, onClearCart, onAddToCart, on
             <Card className="rounded-2xl shadow-sm border-[#EBEBEB]">
               <CardHeader>
                 <CardTitle className="flex items-center text-xl">
-                  <MapPin className="w-5 h-5 mr-2 text-[#2C5F2E]" />
+                  <MapPin className="w-5 h-5 mr-2 text-[#8B5E3C]" />
                   Lieferadresse
                 </CardTitle>
               </CardHeader>
@@ -1597,14 +1599,14 @@ export function CheckoutPage({ cart, onBackToStore, onClearCart, onAddToCart, on
                     }}
                   />
                   <Label htmlFor="differentBillingAddress" className="flex items-center cursor-pointer">
-                    <CreditCard className="w-4 h-4 mr-2 text-[#2C5F2E]" />
+                    <CreditCard className="w-4 h-4 mr-2 text-[#8B5E3C]" />
                     Rechnungsadresse anders als Lieferadresse
                   </Label>
                 </div>
 
                 {useDifferentBillingAddress && (
-                  <div className="space-y-4 bg-[#F0F9F0] p-4 rounded-xl border border-[#2C5F2E]/20">
-                    <h4 className="font-semibold text-[#2C5F2E] mb-3">Rechnungsadresse</h4>
+                  <div className="space-y-4 bg-[#FAF3EB] p-4 rounded-xl border border-[#8B5E3C]/20">
+                    <h4 className="font-semibold text-[#8B5E3C] mb-3">Rechnungsadresse</h4>
                     
                     <div className="grid grid-cols-2 gap-4">
                       <div>
@@ -1676,8 +1678,8 @@ export function CheckoutPage({ cart, onBackToStore, onClearCart, onAddToCart, on
                       {billingErrors.canton && <p className="text-red-500 text-sm mt-1">{billingErrors.canton}</p>}
                     </div>
 
-                    <div className="bg-[#E8F5E9] p-3 rounded-xl border border-[#2C5F2E]/15">
-                      <p className="text-sm text-[#2C5F2E]">
+                    <div className="bg-[#E8F5E9] p-3 rounded-xl border border-[#8B5E3C]/15">
+                      <p className="text-sm text-[#8B5E3C]">
                         <strong>Hinweis:</strong> Die Rechnungsadresse wird nur für die Rechnungsstellung verwendet und nicht in der Datenbank gespeichert.
                       </p>
                     </div>
@@ -1702,13 +1704,13 @@ export function CheckoutPage({ cart, onBackToStore, onClearCart, onAddToCart, on
                       }}
                     />
                     <Label htmlFor="createAccount" className="flex items-center cursor-pointer">
-                      <UserPlus className="w-4 h-4 mr-2 text-[#2C5F2E]" />
+                      <UserPlus className="w-4 h-4 mr-2 text-[#8B5E3C]" />
                       Konto erstellen und Daten für zukünftige Bestellungen speichern
                     </Label>
                   </div>
 
                   {showCreateAccount && (
-                    <div className="space-y-4 bg-[#F0F9F0] p-4 rounded-xl border border-[#2C5F2E]/15">
+                    <div className="space-y-4 bg-[#FAF3EB] p-4 rounded-xl border border-[#8B5E3C]/15">
                       <div>
                         <Label htmlFor="password">Passwort *</Label>
                         <div className="relative">
@@ -1817,11 +1819,11 @@ export function CheckoutPage({ cart, onBackToStore, onClearCart, onAddToCart, on
                         </div>
                       )}
 
-                      <div className="bg-[#F0F9F0] p-3 rounded-xl border border-[#2C5F2E]/15">
-                        <p className="text-sm text-[#2C5F2E] font-semibold">
+                      <div className="bg-[#FAF3EB] p-3 rounded-xl border border-[#8B5E3C]/15">
+                        <p className="text-sm text-[#8B5E3C] font-semibold">
                           Vorteile eines Kontos:
                         </p>
-                        <ul className="text-sm text-[#2C5F2E]/80 mt-1 space-y-1">
+                        <ul className="text-sm text-[#8B5E3C]/80 mt-1 space-y-1">
                           <li>• Automatisches Ausfüllen bei zukünftigen Bestellungen</li>
                           <li>• Bestellhistorie einsehen</li>
                           <li>• Adressdaten verwalten</li>
@@ -1840,7 +1842,7 @@ export function CheckoutPage({ cart, onBackToStore, onClearCart, onAddToCart, on
             <Card className="rounded-2xl shadow-sm border-[#EBEBEB]">
               <CardHeader>
                 <CardTitle className="flex items-center text-xl">
-                  <Package className="w-5 h-5 mr-2 text-[#2C5F2E]" />
+                  <Package className="w-5 h-5 mr-2 text-[#8B5E3C]" />
                   Ihre Bestellung
                 </CardTitle>
               </CardHeader>
@@ -1924,17 +1926,17 @@ export function CheckoutPage({ cart, onBackToStore, onClearCart, onAddToCart, on
                   <Separator />
                   <div className="flex justify-between text-xl font-black">
                     <span>Gesamt:</span>
-                    <span className="text-[#2C5F2E]">{getFinalTotal().toFixed(2)} CHF</span>
+                    <span className="text-[#8B5E3C]">{getFinalTotal().toFixed(2)} CHF</span>
                   </div>
                 </div>
               </CardContent>
             </Card>
 
             {/* Shipping information */}
-            <Card className="bg-[#F0F9F0] dark:bg-[#1a0b04] border-[#2C5F2E]/25 dark:border-[#3a2010] rounded-2xl">
+            <Card className="bg-[#FAF3EB] dark:bg-[#1a0b04] border-[#8B5E3C]/25 dark:border-[#3a2010] rounded-2xl">
               <CardContent className="p-6">
-                <h3 className="font-semibold text-[#2C5F2E] mb-2">📦 Versandinformationen</h3>
-                <ul className="text-sm text-[#2C5F2E]/80 space-y-1">
+                <h3 className="font-semibold text-[#8B5E3C] mb-2">📦 Versandinformationen</h3>
+                <ul className="text-sm text-[#8B5E3C]/80 space-y-1">
                   {shippingInfo.zone && <li>• Zone: {shippingInfo.zone}{shippingInfo.range ? ` · ${shippingInfo.range}` : ""}</li>}
                   <li>• Lieferzeit: 2-3 Werktage</li>
                   <li>• Versand aus 9468 Sax (SG)</li>
@@ -1946,7 +1948,7 @@ export function CheckoutPage({ cart, onBackToStore, onClearCart, onAddToCart, on
             <Card className="rounded-2xl shadow-sm border-[#EBEBEB]">
               <CardHeader>
                 <CardTitle className="flex items-center text-xl">
-                  <CreditCard className="w-5 h-5 mr-2 text-[#2C5F2E]" />
+                  <CreditCard className="w-5 h-5 mr-2 text-[#8B5E3C]" />
                   Zahlungsart wählen
                 </CardTitle>
               </CardHeader>
@@ -2024,15 +2026,15 @@ export function CheckoutPage({ cart, onBackToStore, onClearCart, onAddToCart, on
                         {paymentMethod === "twint" && <div className="w-2 h-2 bg-white rounded-full mx-auto mt-0.5"></div>}
                       </div>
                       <div className="flex-1">
-                        <div className="flex items-center space-x-2">
-                          <span className="font-black text-black text-sm bg-black text-white px-1.5 py-0.5 rounded">TWINT</span>
-                          <span className="font-semibold text-gray-900 dark:text-[#FAF7F4]">TWINT</span>
+                        <div className="flex items-center flex-wrap gap-x-2 gap-y-1">
+                          <span className="font-semibold text-gray-900 dark:text-[#FAF7F4]">Per Telefon</span>
+                          <span className="text-[10px] bg-gray-100 dark:bg-[#3a2010] text-gray-500 dark:text-[#D4C0A0] font-bold px-1.5 py-0.5 rounded">z.B. TWINT oder andere App</span>
                         </div>
-                        <p className="text-sm text-gray-600 mt-1">
-                          Bezahlen per TWINT – Schweizer Mobile-Payment
+                        <p className="text-sm text-gray-600 dark:text-[#D4C0A0] mt-1">
+                          Nach der Bestellung erhalten Sie unsere Telefonnummer – die Zahlung vereinbaren wir direkt mit Ihnen.
                         </p>
                       </div>
-                      <img src="/twint-logo.svg" alt="TWINT" className="h-6 w-auto" onError={e => { (e.target as HTMLImageElement).style.display = "none" }} />
+                      <img src="/twint-logo.svg" alt="Telefon" className="h-6 w-auto" onError={e => { (e.target as HTMLImageElement).style.display = "none" }} />
                     </div>
                   </div>}
 
@@ -2040,14 +2042,14 @@ export function CheckoutPage({ cart, onBackToStore, onClearCart, onAddToCart, on
                   {paymentSettings.enable_invoice && <div
                     className={`border rounded-xl p-4 cursor-pointer transition-all ${
                       paymentMethod === "invoice"
-                        ? "border-[#2C5F2E] bg-[#F0F9F0] dark:bg-[#1a0b04] dark:border-[#8B5E3C]"
-                        : "border-gray-200 dark:border-[#3a2010] hover:border-[#2C5F2E]/40 dark:hover:border-[#5a3010]"
+                        ? "border-[#8B5E3C] bg-[#FAF3EB] dark:bg-[#1a0b04] dark:border-[#8B5E3C]"
+                        : "border-gray-200 dark:border-[#3a2010] hover:border-[#8B5E3C]/40 dark:hover:border-[#5a3010]"
                     }`}
                     onClick={() => setPaymentMethod("invoice")}
                   >
                     <div className="flex items-center space-x-3">
                       <div className={`w-4 h-4 rounded-full border-2 ${
-                        paymentMethod === "invoice" ? "border-[#2C5F2E] bg-[#2C5F2E]" : "border-gray-400"
+                        paymentMethod === "invoice" ? "border-[#8B5E3C] bg-[#8B5E3C]" : "border-gray-400"
                       }`}>
                         {paymentMethod === "invoice" && <div className="w-2 h-2 bg-white rounded-full mx-auto mt-0.5"></div>}
                       </div>
@@ -2100,27 +2102,12 @@ export function CheckoutPage({ cart, onBackToStore, onClearCart, onAddToCart, on
                 )}
 
                 {paymentMethod === "twint" && (
-                  <div className="mb-4 bg-gray-900 text-white rounded-xl p-4">
-                    <h4 className="font-bold text-white mb-3">📱 Zahlung per TWINT</h4>
-                    {paymentSettings.twint_phone ? (
-                      <div className="space-y-3 text-sm">
-                        <div className="flex items-center justify-between">
-                          <span className="text-gray-400">1. Betrag eingeben</span>
-                          <strong className="text-white text-base">{getFinalTotal().toFixed(2)} CHF</strong>
-                        </div>
-                        <div>
-                          <span className="text-gray-400">2. TWINT-Nummer</span>
-                          <p className="text-white font-black text-2xl tracking-wider mt-0.5">{paymentSettings.twint_phone}</p>
-                        </div>
-                        <div className="bg-white/10 rounded-lg p-3">
-                          <p className="text-gray-300 text-xs mb-1">3. Verwendungszweck / Referenz</p>
-                          <p className="text-gray-200 text-xs">Nach der Bestellung erhalten Sie Ihre <strong className="text-white">Bestellnummer</strong> — diese bitte als Verwendungszweck angeben, damit wir Ihre Zahlung zuordnen können.</p>
-                        </div>
-                      </div>
-                    ) : (
-                      <p className="text-sm text-gray-300">
-                        Nach Bestellabschluss erhalten Sie die TWINT-Zahlungsdaten per E-Mail.
-                      </p>
+                  <div className="mb-4 bg-[#FAF3EB] dark:bg-[#2D1206] border border-[#E8D9C8] dark:border-[#3a2010] rounded-xl p-4 text-sm text-[#6B4226] dark:text-[#D4C0A0]">
+                    <p>
+                      Nach der Bestellung erhalten Sie unsere Telefonnummer – die Zahlung vereinbaren wir direkt mit Ihnen (z.B. TWINT oder andere App).
+                    </p>
+                    {paymentSettings.twint_phone && (
+                      <p className="mt-1">Nummer: <strong className="font-bold">{paymentSettings.twint_phone}</strong></p>
                     )}
                   </div>
                 )}
@@ -2171,7 +2158,7 @@ export function CheckoutPage({ cart, onBackToStore, onClearCart, onAddToCart, on
                       >
                         {isSubmitting
                           ? <><div className="animate-spin rounded-full h-4 w-4 border-b-2 border-white mr-2"></div>Bestellung wird verarbeitet…</>
-                          : <span className="flex flex-col items-center leading-tight"><span>📱 Bestellung aufgeben via TWINT</span><span className="text-sm font-semibold opacity-90">{getFinalTotal().toFixed(2)} CHF</span></span>
+                          : <span className="flex flex-col items-center leading-tight"><span>Bestellen & per Telefon bezahlen</span><span className="text-sm font-semibold opacity-90">{getFinalTotal().toFixed(2)} CHF</span></span>
                         }
                       </Button>
                     )}
@@ -2204,7 +2191,7 @@ export function CheckoutPage({ cart, onBackToStore, onClearCart, onAddToCart, on
           <DialogContent className="sm:max-w-md">
             <DialogHeader>
               <DialogTitle className="flex items-center">
-                <KeyRound className="w-5 h-5 mr-2 text-[#2C5F2E]" />
+                <KeyRound className="w-5 h-5 mr-2 text-[#8B5E3C]" />
                 Passwort zurücksetzen
               </DialogTitle>
               <DialogDescription>
@@ -2256,9 +2243,9 @@ export function CheckoutPage({ cart, onBackToStore, onClearCart, onAddToCart, on
               )}
 
               {/* Info Box */}
-              <div className="bg-[#F0F9F0] border border-[#2C5F2E]/20 rounded-xl p-4">
-                <h4 className="text-[#2C5F2E] font-medium mb-2">ℹ️ Wichtige Hinweise:</h4>
-                <ul className="text-[#2C5F2E]/80 text-sm space-y-1">
+              <div className="bg-[#FAF3EB] border border-[#8B5E3C]/20 rounded-xl p-4">
+                <h4 className="text-[#8B5E3C] font-medium mb-2">ℹ️ Wichtige Hinweise:</h4>
+                <ul className="text-[#8B5E3C]/80 text-sm space-y-1">
                   <li>• Sie erhalten ein neues 8-stelliges Passwort per E-Mail</li>
                   <li>• Melden Sie sich sofort mit dem neuen Passwort an</li>
                   <li>• Ändern Sie das Passwort nach der Anmeldung in Ihrem Profil</li>
@@ -2271,7 +2258,7 @@ export function CheckoutPage({ cart, onBackToStore, onClearCart, onAddToCart, on
                 <Button
                   onClick={handlePasswordReset}
                   disabled={isResettingPassword || !resetEmail.trim() || resetStatus === "success"}
-                  className="flex-1 bg-[#2C5F2E] hover:bg-[#1A4520] text-white rounded-xl"
+                  className="flex-1 bg-[#8B5E3C] hover:bg-[#6B4226] text-white rounded-xl"
                 >
                   {isResettingPassword ? (
                     <>
@@ -2319,7 +2306,7 @@ export function CheckoutPage({ cart, onBackToStore, onClearCart, onAddToCart, on
           <div className="container mx-auto px-4 max-w-7xl">
             <div className="flex flex-wrap items-center justify-center gap-3">
               <div className="flex items-center gap-1.5 pr-4 border-r border-[#E0E0E0]">
-                <Shield className="w-4 h-4 text-[#2C5F2E]" />
+                <Shield className="w-4 h-4 text-[#8B5E3C]" />
                 <span className="text-[11px] font-semibold text-[#555] tracking-widest uppercase">Sichere Zahlung</span>
               </div>
               {paySettings.enable_invoice && (

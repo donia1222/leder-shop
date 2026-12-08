@@ -198,7 +198,7 @@ export default function ProductPage() {
   if (error || !product) return (
     <div className="min-h-screen bg-white dark:bg-[#120804] flex flex-col items-center justify-center gap-4">
       <p className="text-[#666] dark:text-[#A89070] font-semibold">{error || "Produkt nicht gefunden"}</p>
-      <button onClick={() => backTo ? router.push(`/${backTo}`) : router.back()} className="text-sm text-[#2C5F2E] dark:text-[#C49A6C] font-bold underline">
+      <button onClick={() => backTo ? router.push(`/${backTo}`) : router.back()} className="text-sm text-[#8B5E3C] dark:text-[#C49A6C] font-bold underline">
         Zurück
       </button>
     </div>
@@ -268,7 +268,7 @@ export default function ProductPage() {
                   />
                 )}
                 {product.badge && (
-                  <span className="absolute top-3 left-3 bg-[#2C5F2E] text-white text-[10px] font-bold px-2.5 py-1 rounded-full shadow-sm">
+                  <span className="absolute top-3 left-3 bg-[#8B5E3C] text-white text-[10px] font-bold px-2.5 py-1 rounded-full shadow-sm">
                     {product.badge}
                   </span>
                 )}
@@ -290,7 +290,7 @@ export default function ProductPage() {
                       onClick={() => setImgIdx(i)}
                       className={`w-14 h-14 rounded-xl overflow-hidden border-2 transition-all ${
                         i === imgIdx
-                          ? "border-[#2C5F2E] shadow-md scale-105"
+                          ? "border-[#8B5E3C] shadow-md scale-105"
                           : "border-transparent opacity-50 hover:opacity-100"
                       }`}
                     >
@@ -311,10 +311,10 @@ export default function ProductPage() {
                   "BLACKFLASH":   { color: "text-[#1A1A1A]", domain: "black-flash-archery.com" },
                   "BÖKER":        { color: "text-[#8B0000]", domain: "boker.de" },
                   "FISHERMAN'S":  { color: "text-[#1A5276]", domain: "fishermans-partner.eu" },
-                  "HALLER":       { color: "text-[#2C5F2E]", domain: "haller-stahlwaren.de" },
+                  "HALLER":       { color: "text-[#8B5E3C]", domain: "haller-stahlwaren.de" },
                   "JENZI":        { color: "text-[#FF6600]", domain: "jenzi.com" },
                   "LINDER":       { color: "text-[#333]",    domain: "linder.de" },
-                  "NATURZONE":    { color: "text-[#2C5F2E]", domain: "naturzone.ch" },
+                  "NATURZONE":    { color: "text-[#8B5E3C]", domain: "naturzone.ch" },
                   "POHLFORCE":    { color: "text-[#CC0000]", domain: "pohlforce.de" },
                   "SMOKI":        { color: "text-[#8B6914]", domain: "smoki-raeuchertechnik.de" },
                   "STEAMBOW":     { color: "text-[#1A1A8C]", domain: "steambow.at" },
@@ -385,7 +385,7 @@ export default function ProductPage() {
                     added
                       ? "bg-emerald-500 text-white"
                       : inStock
-                        ? "bg-[#2C5F2E] hover:bg-[#1A4520] text-white shadow-lg shadow-[#2C5F2E]/20 hover:scale-[1.02] active:scale-[0.98]"
+                        ? "bg-[#8B5E3C] hover:bg-[#6B4226] text-white shadow-lg shadow-[#8B5E3C]/20 hover:scale-[1.02] active:scale-[0.98]"
                         : "bg-gray-100 dark:bg-[#1a0b04] text-gray-300 dark:text-[#A89070] cursor-not-allowed"
                   }`}
                 >
@@ -417,7 +417,7 @@ export default function ProductPage() {
           <div className="max-w-5xl mx-auto px-4 pb-10">
             <div className="border-t border-[#E8E8E8] dark:border-[#3a2010] pt-8">
               <div className="flex items-center gap-3 mb-5">
-                <div className="w-1 h-6 bg-[#2C5F2E] rounded-full" />
+                <div className="w-1 h-6 bg-[#8B5E3C] rounded-full" />
                 <h2 className="text-base font-black text-[#1A1A1A] dark:text-[#FAF7F4] tracking-tight">Ähnliche Produkte</h2>
               </div>
               <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
@@ -453,7 +453,7 @@ export default function ProductPage() {
                         <p className="text-xs font-semibold text-[#1A1A1A] dark:text-[#FAF7F4] line-clamp-2 leading-tight mb-1">
                           {p.name}
                         </p>
-                        <p className="text-sm font-black text-[#2C5F2E]">
+                        <p className="text-sm font-black text-[#8B5E3C]">
                           CHF {p.price.toFixed(2)}
                         </p>
                       </div>
@@ -479,7 +479,7 @@ export default function ProductPage() {
               key={feat}
               className="flex items-center gap-2 bg-white dark:bg-[#2D1206] border border-[#E8E8E8] dark:border-[#3a2010] rounded-full px-4 py-2 shadow-sm"
             >
-              <span className="w-5 h-5 rounded-full bg-[#2C5F2E] flex items-center justify-center flex-shrink-0">
+              <span className="w-5 h-5 rounded-full bg-[#8B5E3C] flex items-center justify-center flex-shrink-0">
                 <Check className="w-3 h-3 text-white stroke-[3]" />
               </span>
               <span className="text-xs font-semibold text-[#333] dark:text-[#D4C0A0]">{feat}</span>
@@ -571,7 +571,7 @@ export default function ProductPage() {
       <div className="max-w-5xl mx-auto px-4 pb-12">
         <div className="flex flex-wrap items-center justify-center gap-3">
           <div className="flex items-center gap-1.5 pr-4 border-r border-[#E0E0E0] dark:border-[#3a2010]">
-            <svg xmlns="http://www.w3.org/2000/svg" className="w-4 h-4 text-[#2C5F2E]" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+            <svg xmlns="http://www.w3.org/2000/svg" className="w-4 h-4 text-[#8B5E3C]" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
             <span className="text-[11px] font-semibold text-[#555] dark:text-[#D4C0A0] tracking-widest uppercase">Sichere Zahlung</span>
           </div>
           {paySettings.enable_invoice && (
