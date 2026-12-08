@@ -30,7 +30,8 @@ import { Separator } from "@/components/ui/separator"
 import { Checkbox } from "@/components/ui/checkbox"
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from "@/components/ui/dialog"
 import { UserProfile } from "./user-profile"
-import { StripePayment } from "./stripe-payment"
+import { StripePayment, type PedidoStripe } from "./stripe-payment"
+import { PHP_PUBLIC } from "@/lib/php-base"
 import { ProductImage } from "./product-image"
 
 interface Product {
@@ -122,7 +123,7 @@ export function CheckoutPage({ cart, onBackToStore, onClearCart, onAddToCart, on
   const [isSubmitting, setIsSubmitting] = useState(false)
   const [paymentMethod, setPaymentMethod] = useState<"paypal" | "invoice" | "stripe" | "twint">("invoice")
   const [paymentSettings, setPaymentSettings] = useState<{
-    paypal_email: string; twint_phone: string
+    paypal_email: string; twint_phone: string; stripe_publishable_key?: string
     bank_iban: string; bank_holder: string; bank_name: string
     enable_paypal: boolean; enable_stripe: boolean; enable_twint: boolean; enable_invoice: boolean
   }>({ paypal_email: "", twint_phone: "", bank_iban: "", bank_holder: "", bank_name: "",
@@ -183,11 +184,11 @@ export function CheckoutPage({ cart, onBackToStore, onClearCart, onAddToCart, on
   const [resetMessage, setResetMessage] = useState("")
   const [resetErrors, setResetErrors] = useState<any>({})
 
-  const API_BASE_URL = "https://web.lweb.ch/ledershop"
+  const API_BASE_URL = PHP_PUBLIC
 
   // Check if user is logged in on component mount
   useEffect(() => {
-    fetch(`${"https://web.lweb.ch/ledershop"}/get_payment_settings.php`)
+    fetch(`${PHP_PUBLIC}/get_payment_settings.php`)
       .then(r => r.json())
       .then(data => {
         if (data.success && data.settings) {
@@ -226,7 +227,7 @@ export function CheckoutPage({ cart, onBackToStore, onClearCart, onAddToCart, on
     initializeAuth()
 
     // Load payment settings
-    const API = "https://web.lweb.ch/ledershop"
+    const API = PHP_PUBLIC
     fetch(`${API}/get_payment_settings.php`)
       .then(r => r.json())
       .then(data => {
@@ -393,7 +394,7 @@ export function CheckoutPage({ cart, onBackToStore, onClearCart, onAddToCart, on
       setShippingInfo({ zone: "", range: "" })
       return
     }
-    const API = "https://web.lweb.ch/ledershop"
+    const API = PHP_PUBLIC
     fetch(`${API}/calculate_shipping.php`, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
@@ -538,7 +539,7 @@ export function CheckoutPage({ cart, onBackToStore, onClearCart, onAddToCart, on
         throw new Error(result.error || "Error saving order")
       }
 
-      return result.data
+      return { ...result.data, pagoToken: result.pagoToken }
     } catch (error) {
       console.error("Error saving order to database:", error)
       throw error
@@ -727,60 +728,37 @@ export function CheckoutPage({ cart, onBackToStore, onClearCart, onAddToCart, on
       totalAmount: getFinalTotal(),
       shippingCost: getShippingCost(),
       paymentMethod: paymentMethod,
-      paymentStatus: paymentMethod === "invoice" ? "pending" : "completed",
+      paymentStatus: "pending", // 08/12/2026: lo decide el servidor
       userId: currentUser?.id || null,
       ...overrides
     }
   }
 
-  const handleStripeSuccess = async (paymentIntent: any) => {
-    try {
-      setStripePaymentStatus("success")
-      setIsSubmitting(true)
+  // 08/12/2026: primero se guarda el pedido (el servidor calcula el importe),
+  // después StripePayment cobra ese pedido y el servidor lo confirma con Stripe.
+  const crearPedidoStripe = async (): Promise<PedidoStripe> => {
+    if (!validateForm() || !validateBillingAddress()) throw new Error("Bitte prüfen Sie Ihre Angaben")
+    if (showCreateAccount && !validateAccountCreation()) throw new Error("Bitte prüfen Sie die Kontodaten")
+    const saved = await saveOrderToDatabase({ paymentMethod: "stripe" })
+    if (!saved.pagoToken) throw new Error("Die Bestellung konnte nicht für die Kartenzahlung vorbereitet werden")
+    return { orderNumber: String(saved.orderNumber), pagoToken: saved.pagoToken, createdAt: saved.createdAt }
+  }
 
-      let userId = null
-
-      // Create user account if requested
-      if (showCreateAccount && createAccountData.saveData && !isLoggedIn) {
-        userId = await createUserAccount()
-      }
-
-      // Actualizar orderData para incluir información de Stripe
-      const stripeOrderData = {
-        ...getOrderData(),
-        paymentMethod: "stripe",
-        paymentStatus: "completed",
-        stripePaymentIntentId: paymentIntent.id,
-        stripeChargeId: paymentIntent.charges?.data?.[0]?.id || null,
-        userId: userId || currentUser?.id || null
-      }
-
-      const savedOrder = await saveOrderToDatabase(stripeOrderData)
-      setOrderStatus("completed")
-      setOrderDetails({
-        id: savedOrder.orderNumber,
-        status: "COMPLETED",
-        customerInfo: customerInfo,
-        cart: cart,
-        total: getFinalTotal(),        createdAt: savedOrder.createdAt,
-        paymentMethod: "stripe",
-        paymentId: paymentIntent.id
-      })
-
-      if (onClearCart) {
-        onClearCart()
-      }
-
-      localStorage.removeItem("cantina-cart")
-      console.log("✅ Stripe payment completed successfully:", paymentIntent.id)
-    } catch (error: any) {
-      console.error("❌ Error saving Stripe order:", error)
-      setStripePaymentStatus("error")
-      setStripeError(`Error al guardar el pedido: ${error.message}`)
-      setOrderStatus("error")
-    } finally {
-      setIsSubmitting(false)
-    }
+  const handleStripeSuccess = (pedido: PedidoStripe) => {
+    setStripePaymentStatus("success")
+    setStripeError("")
+    setOrderStatus("completed")
+    setOrderDetails({
+      id: pedido.orderNumber,
+      status: "COMPLETED",
+      customerInfo: customerInfo,
+      cart: cart,
+      total: getFinalTotal(),
+      createdAt: pedido.createdAt,
+      paymentMethod: "stripe",
+    })
+    if (onClearCart) onClearCart()
+    localStorage.removeItem("cantina-cart")
   }
 
   const handleStripeError = (error: string) => {
@@ -2150,13 +2128,10 @@ export function CheckoutPage({ cart, onBackToStore, onClearCart, onAddToCart, on
                 {paymentMethod === "stripe" && (
                   <div className="mb-4">
                     <StripePayment
+                      publishableKey={paymentSettings.stripe_publishable_key || ""}
                       amount={getFinalTotal()}
-                      currency="CHF"
-                      orderData={{
-                        orderId: `ORDER-${Date.now()}`,
-                        customerInfo: customerInfo,
-                        cart: cart
-                      }}
+                      customerInfo={customerInfo}
+                      crearPedido={crearPedidoStripe}
                       onSuccess={handleStripeSuccess}
                       onError={handleStripeError}
                       disabled={!isFormValid || !isBillingValid || !isAccountValid}

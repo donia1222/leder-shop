@@ -8,23 +8,16 @@ export default function AdminSaxPage() {
   const router = useRouter()
   const [isAuthorized, setIsAuthorized] = useState<boolean | null>(null)
 
+  // 08/12/2026: la sesión la confirma el servidor (cookie httpOnly → panel_sesion.php),
+  // no el localStorage, que cualquiera puede escribir a mano.
   useEffect(() => {
-    try {
-      const savedSession = localStorage.getItem("admin-login-state")
-      if (savedSession) {
-        const loginState = JSON.parse(savedSession)
-        if (loginState.isLoggedIn && loginState.timestamp && loginState.email) {
-          const now = new Date().getTime()
-          const loginTime = new Date(loginState.timestamp).getTime()
-          const daysDiff = (now - loginTime) / (1000 * 60 * 60 * 24)
-          if (daysDiff < 7) {
-            setIsAuthorized(true)
-            return
-          }
-        }
-      }
-    } catch {}
-    router.replace("/")
+    fetch("/api/panel/yo", { cache: "no-store" })
+      .then((r) => {
+        if (r.ok) { setIsAuthorized(true); return }
+        localStorage.removeItem("admin-login-state")
+        router.replace("/")
+      })
+      .catch(() => router.replace("/"))
   }, [router])
 
   if (!isAuthorized) return null

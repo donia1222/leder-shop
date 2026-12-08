@@ -1,19 +1,9 @@
-import { NextRequest, NextResponse } from "next/server"
+import { NextRequest } from "next/server"
+import { phpPanel } from "@/lib/panel"
 
-const PHP_URL = "https://web.lweb.ch/ledershop" + "/send_shipping_notification.php"
+export const dynamic = "force-dynamic"
 
+// 08/12/2026: solo con la sesión del panel (antes cualquiera podía llamar aquí).
 export async function POST(req: NextRequest) {
-  try {
-    const body = await req.json()
-    const res = await fetch(PHP_URL, {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify(body),
-      cache: "no-store",
-    })
-    const data = await res.json()
-    return NextResponse.json(data)
-  } catch (e: any) {
-    return NextResponse.json({ success: false, error: e.message }, { status: 502 })
-  }
+  return phpPanel(req, "send_shipping_notification", { method: "POST", body: await req.text() })
 }

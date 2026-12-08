@@ -58,8 +58,9 @@ export function AdminAuth({ isLightSection = false }: AdminAuthProps) {
 
   // Función para comprobar el estado del sistema
   const checkSystemStatus = () => {
-    const adminEmail = process.env.NEXT_PUBLIC_ADMIN_EMAIL
-    const adminPassword = process.env.NEXT_PUBLIC_ADMIN_PASSWORD
+    // 08/12/2026: las credenciales ya no viven en el navegador (login de servidor)
+    const adminEmail = "server"
+    const adminPassword = "server"
 
     // Verificar si localStorage funciona
     let localStorageWorking = false
@@ -86,8 +87,6 @@ export function AdminAuth({ isLightSection = false }: AdminAuthProps) {
 
     // Log detallado para debugging
     console.log("🔍 SISTEMA DE LOGIN - ESTADO COMPLETO:")
-    console.log("Email de admin desde env:", adminEmail ? "✅ Definido" : "❌ No definido")
-    console.log("Password de admin desde env:", adminPassword ? "✅ Definido" : "❌ No definido")
     console.log("localStorage funciona:", localStorageWorking ? "✅ Sí" : "❌ No")
     console.log("Sesión guardada existe:", savedSession ? "✅ Sí" : "❌ No")
 
@@ -186,11 +185,6 @@ export function AdminAuth({ isLightSection = false }: AdminAuthProps) {
     console.log("🚀 Iniciando sistema de login...")
     const systemStatus = checkSystemStatus()
     loadSavedLoginState()
-
-    if (!systemStatus.adminEmail || !systemStatus.adminPassword) {
-      console.warn("⚠️ ADVERTENCIA: Variables de entorno no definidas")
-      console.warn("Necesitas definir NEXT_PUBLIC_ADMIN_EMAIL y NEXT_PUBLIC_ADMIN_PASSWORD en tu archivo .env")
-    }
   }, [])
 
   // Efecto para actualizar la duración de sesión cada minuto
@@ -221,31 +215,28 @@ export function AdminAuth({ isLightSection = false }: AdminAuthProps) {
     setIsLoggingIn(true)
     setLoginError("")
 
-    console.log("🔐 Iniciando proceso de login...")
-
-    const adminEmail = process.env.NEXT_PUBLIC_ADMIN_EMAIL
-    const adminPassword = process.env.NEXT_PUBLIC_ADMIN_PASSWORD
-
-    console.log("📋 Credenciales desde .env:")
-    console.log("Email:", adminEmail ? "✅ Definido" : "❌ No definido")
-    console.log("Password:", adminPassword ? "✅ Definido" : "❌ No definido")
-
-    // Simular delay de autenticación
-    await new Promise((resolve) => setTimeout(resolve, 1000))
-
-    // Verificar credenciales con fallback para testing
+    // 08/12/2026: la contraseña se comprueba en el servidor; la sesión queda en
+    // una cookie httpOnly. localStorage solo recuerda que hay sesión (para la UI).
     let credentialsValid = false
-    if (adminEmail && adminPassword) {
-      credentialsValid = loginData.email === adminEmail && loginData.password === adminPassword
-      console.log("🔍 Verificando con variables de entorno:", credentialsValid ? "✅ Válidas" : "❌ Inválidas")
-    } else {
-      // Fallback para testing si no hay variables de entorno
-      console.log("⚠️ Variables de entorno no disponibles, usando credenciales de prueba")
-      credentialsValid = loginData.email === "admin@hotbbq.com" && loginData.password === "admin123"
-      console.log("🔍 Verificando con credenciales de prueba:", credentialsValid ? "✅ Válidas" : "❌ Inválidas")
+    try {
+      const res = await fetch("/api/panel/login", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ email: loginData.email, password: loginData.password }),
+      })
+      const d = await res.json().catch(() => ({}))
+      credentialsValid = res.ok && !!d.success
+      if (!credentialsValid) {
+        setLoginError(d.error || "E-Mail oder Passwort falsch")
+        setIsLoggingIn(false)
+        return
+      }
+    } catch {
+      setLoginError("Server nicht erreichbar")
+      setIsLoggingIn(false)
+      return
     }
 
-    
     // Actualizar debug info
     setDebugInfo((prev) => ({ ...prev, credentialsMatch: credentialsValid }))
 
@@ -286,7 +277,7 @@ export function AdminAuth({ isLightSection = false }: AdminAuthProps) {
 
   // Función para cerrar sesión
   const handleLogout = () => {
-    console.log("🚪 Cerrando sesión...")
+    fetch("/api/panel/logout", { method: "POST" }).catch(() => {})
     setIsLoggedIn(false)
     setLoginData({ email: "", password: "" })
     setAdminProfile({ email: "", loginTime: "", sessionDuration: "" })
@@ -410,15 +401,6 @@ export function AdminAuth({ isLightSection = false }: AdminAuthProps) {
                 </div>
                 <h2 className="text-2xl font-bold text-[#1A1A1A]">Anmelden</h2>
               </div>
-
-              {/* Debug info */}
-              {(!debugInfo.envEmailExists || !debugInfo.envPasswordExists) && (
-                <div className="bg-yellow-50 border border-yellow-200 rounded-xl p-3 mb-4 text-xs text-yellow-700">
-                  <p className="font-medium mb-1">⚠️ Fallback-Zugangsdaten:</p>
-                  <p>Email: admin@hotbbq.com</p>
-                  <p>Passwort: admin123</p>
-                </div>
-              )}
 
               <form onSubmit={handleLogin} className="space-y-4">
                 <div>

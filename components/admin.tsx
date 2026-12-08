@@ -159,9 +159,11 @@ export function Admin({ onClose }: AdminProps) {
 
   // Payment Settings
   const [paySettings, setPaySettings] = useState({
-    paypal_email: "", stripe_secret_key: "", stripe_publishable_key: "", stripe_webhook_secret: "",
+    paypal_email: "", stripe_secret_key: "", stripe_publishable_key: "",
     twint_phone: "", bank_iban: "", bank_holder: "", bank_name: "",
     enable_paypal: false, enable_stripe: false, enable_twint: false, enable_invoice: true,
+    // Nur zur Anzeige: der geheime Schlüssel kommt nie zurück ins Panel
+    stripe_secret_set: false, stripe_secret_hint: "", stripe_mode: "", stripe_remove: false,
   })
   const [isSavingSettings, setIsSavingSettings] = useState(false)
   const [settingsSavedMsg, setSettingsSavedMsg] = useState("")
@@ -188,10 +190,11 @@ export function Admin({ onClose }: AdminProps) {
 
   const loadPaymentSettings = async () => {
     try {
-      const res = await fetch(`${API_BASE}/get_payment_settings.php`)
+      // 08/12/2026: über die Panel-Sitzung (Server prüft das Login)
+      const res = await fetch(`/api/panel/php/save_payment_settings`, { cache: "no-store" })
       const data = await res.json()
       if (data.success && data.settings) {
-        setPaySettings(prev => ({ ...prev, ...data.settings }))
+        setPaySettings(prev => ({ ...prev, ...data.settings, stripe_secret_key: "", stripe_remove: false }))
       }
     } catch {}
   }
@@ -200,13 +203,14 @@ export function Admin({ onClose }: AdminProps) {
     setIsSavingSettings(true)
     setSettingsSavedMsg("")
     try {
-      const res = await fetch(`${API_BASE}/save_payment_settings.php`, {
+      const res = await fetch(`/api/panel/php/save_payment_settings`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(paySettings),
       })
       const data = await res.json()
       setSettingsSavedMsg(data.success ? "✅ Einstellungen gespeichert!" : `❌ ${data.error}`)
+      if (data.success) await loadPaymentSettings()
     } catch (e: any) {
       setSettingsSavedMsg(`❌ Fehler: ${e.message}`)
     } finally {
@@ -791,7 +795,7 @@ export function Admin({ onClose }: AdminProps) {
         ...Object.fromEntries(Object.entries(orderFilters).filter(([_, value]) => value && value !== "all")),
       })
 
-      const response = await fetch(`${API_BASE_URL}/get_orders.php?${params}`)
+      const response = await fetch(`/api/panel/php/get_orders?${params}`, { cache: "no-store" })
       const data = await response.json()
 
       if (data.success) {
@@ -2711,25 +2715,42 @@ export function Admin({ onClose }: AdminProps) {
                   </CardTitle>
                 </CardHeader>
                 <CardContent className="space-y-3">
+                  <p className="text-xs text-[#888] dark:text-[#A89070]">
+                    Die zwei Schlüssel finden Sie im Stripe-Dashboard unter <strong>Entwickler → API-Schlüssel</strong>.
+                    Zum Ausprobieren zuerst die <strong>Test</strong>-Schlüssel (pk_test_ / sk_test_) verwenden.
+                  </p>
+                  {paySettings.stripe_mode === "test" && (
+                    <div className="text-xs font-semibold bg-amber-50 text-amber-800 border border-amber-200 rounded-lg px-3 py-2">
+                      Testmodus: es wird kein echtes Geld abgebucht (Testkarte 4242 4242 4242 4242).
+                    </div>
+                  )}
                   <div>
-                    <Label htmlFor="stripe_pub">Publishable Key (pk_...)</Label>
+                    <Label htmlFor="stripe_pub">Veröffentlichbarer Schlüssel (pk_…)</Label>
                     <Input id="stripe_pub" placeholder="pk_live_..." value={paySettings.stripe_publishable_key}
-                      onChange={e => setPaySettings(p => ({ ...p, stripe_publishable_key: e.target.value }))}
-                      className="mt-1 bg-white dark:bg-[#2D1206] dark:border-[#3a2010] dark:text-[#FAF7F4] dark:placeholder:text-[#A89070] font-mono text-sm" disabled={!paySettings.enable_stripe} />
+                      autoComplete="off"
+                      onChange={e => setPaySettings(p => ({ ...p, stripe_publishable_key: e.target.value.trim() }))}
+                      className="mt-1 bg-white dark:bg-[#2D1206] dark:border-[#3a2010] dark:text-[#FAF7F4] dark:placeholder:text-[#A89070] font-mono text-sm" />
                   </div>
                   <div>
-                    <Label htmlFor="stripe_sec">Secret Key (sk_...)</Label>
-                    <Input id="stripe_sec" type="password" placeholder="sk_live_..." value={paySettings.stripe_secret_key}
-                      onChange={e => setPaySettings(p => ({ ...p, stripe_secret_key: e.target.value }))}
-                      className="mt-1 bg-white dark:bg-[#2D1206] dark:border-[#3a2010] dark:text-[#FAF7F4] dark:placeholder:text-[#A89070] font-mono text-sm" disabled={!paySettings.enable_stripe} />
+                    <Label htmlFor="stripe_sec">Geheimer Schlüssel (sk_…)</Label>
+                    <Input id="stripe_sec" type="password" autoComplete="new-password"
+                      placeholder={paySettings.stripe_secret_set ? `Gespeichert (${paySettings.stripe_secret_hint}) – leer lassen zum Behalten` : "sk_live_..."}
+                      value={paySettings.stripe_secret_key}
+                      onChange={e => setPaySettings(p => ({ ...p, stripe_secret_key: e.target.value.trim() }))}
+                      className="mt-1 bg-white dark:bg-[#2D1206] dark:border-[#3a2010] dark:text-[#FAF7F4] dark:placeholder:text-[#A89070] font-mono text-sm" />
+                    <p className="text-xs text-[#999] mt-1">
+                      {paySettings.stripe_secret_set
+                        ? "Aus Sicherheitsgründen wird der gespeicherte Schlüssel nie mehr angezeigt."
+                        : "Wird nur auf dem Server gespeichert und nie angezeigt."}
+                    </p>
                   </div>
-                  <div>
-                    <Label htmlFor="stripe_wh">Webhook Secret (whsec_...)</Label>
-                    <Input id="stripe_wh" type="password" placeholder="whsec_..." value={paySettings.stripe_webhook_secret}
-                      onChange={e => setPaySettings(p => ({ ...p, stripe_webhook_secret: e.target.value }))}
-                      className="mt-1 bg-white dark:bg-[#2D1206] dark:border-[#3a2010] dark:text-[#FAF7F4] dark:placeholder:text-[#A89070] font-mono text-sm" disabled={!paySettings.enable_stripe} />
-                    <p className="text-xs text-[#999] mt-1">Zu finden im Stripe Dashboard → Webhooks</p>
-                  </div>
+                  {(paySettings.stripe_secret_set || paySettings.stripe_publishable_key) && (
+                    <label className="flex items-center gap-2 text-xs text-red-700 cursor-pointer select-none">
+                      <input type="checkbox" checked={paySettings.stripe_remove}
+                        onChange={e => setPaySettings(p => ({ ...p, stripe_remove: e.target.checked, enable_stripe: e.target.checked ? false : p.enable_stripe }))} />
+                      Beide Stripe-Schlüssel beim Speichern löschen
+                    </label>
+                  )}
                 </CardContent>
               </Card>
 
@@ -2749,8 +2770,8 @@ export function Admin({ onClose }: AdminProps) {
                     <Label htmlFor="twint_phone">TWINT Telefonnummer</Label>
                     <Input id="twint_phone" placeholder="+41 79 123 45 67" value={paySettings.twint_phone}
                       onChange={e => setPaySettings(p => ({ ...p, twint_phone: e.target.value }))}
-                      className="mt-1 bg-white dark:bg-[#2D1206] dark:border-[#3a2010] dark:text-[#FAF7F4] dark:placeholder:text-[#A89070]" disabled={!paySettings.enable_twint} />
-                    <p className="text-xs text-[#999] mt-1">Diese Nummer wird dem Kunden beim Checkout angezeigt</p>
+                      className="mt-1 bg-white dark:bg-[#2D1206] dark:border-[#3a2010] dark:text-[#FAF7F4] dark:placeholder:text-[#A89070]" />
+                    <p className="text-xs text-[#999] mt-1">Nach der Bestellung sieht der Kunde diese Nummer und bezahlt per TWINT mit der Bestellnummer als Nachricht. Sie prüfen den Eingang und markieren die Bestellung als bezahlt.</p>
                   </div>
                 </CardContent>
               </Card>
